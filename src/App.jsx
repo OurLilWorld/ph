@@ -205,7 +205,11 @@ function App() {
                 ) : (
                   <div className="egg-placeholder">
                     <div className="egg-glow" />
-                    <span className="egg-symbol">🥚</span>
+                    <img
+  className="egg-image"
+  src="/assets/egg/mystery-egg.png"
+  alt="Mystery Egg"
+/>
                     <span className="egg-caption">A little life is waiting...</span>
                   </div>
                 )}
