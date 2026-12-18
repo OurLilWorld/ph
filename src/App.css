@@ -29,11 +29,11 @@
 /* GLASS SURFACES */
 
 .world-home .glass {
-  background: var(--home-glass);
-  border: 1px solid var(--home-border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 12px 38px rgba(125, 96, 143, .12);
+  background: rgba(255, 255, 255, 0.19);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
 /* SIDEBAR */
