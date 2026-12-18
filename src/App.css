@@ -224,7 +224,8 @@ background-attachment: fixed;
 }
 
 .world-header h1 {
-  font-size: clamp(25px, 3vw, 35px);
+  font-size: clamp(21px, 2.4vw, 28px);
+  line-height: 1.2;
 }
 
 .header-actions {
