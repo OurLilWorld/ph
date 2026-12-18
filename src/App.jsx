@@ -97,7 +97,7 @@ function App() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
             >
-              ☰
+              <img src="/assets/icons/menu.png" alt="" />
             </button>
             <div>
               <p className="header-greeting">YOUR SHARED LITTLE WORLD</p>
@@ -123,7 +123,7 @@ function App() {
               onClick={() => setNotificationsOpen(!notificationsOpen)}
               aria-label="Notifications"
             >
-              ♧
+              <img src="/assets/icons/notification.png" alt="" />
               <span className="notification-dot" />
             </button>
           </div>
