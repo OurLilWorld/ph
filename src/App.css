@@ -431,10 +431,12 @@
 /* PET WORLD */
 
 .pet-world {
+  position: relative;
   overflow: hidden;
   padding: 23px;
-  border-radius: 34px;
-  background: rgba(255,255,255,.43);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .pet-world-heading {
