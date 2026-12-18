@@ -17,12 +17,11 @@
   display: flex;
   min-height: 100vh;
   color: var(--home-text);
-  background:
-    linear-gradient(135deg, rgba(255,245,248,.35), rgba(239,232,255,.35)),
-    url('/assets/backgrounds/homepage-bg.webp'),
-    linear-gradient(135deg, #f9e5f0, #eee5fb 55%, #dcecf8);
+
+  background-image: url('/assets/backgrounds/homepage-desktop.png');
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
@@ -829,6 +828,13 @@
 /* MOBILE */
 
 @media (max-width: 760px) {
+
+  .world-home {
+  background-image: url('/assets/backgrounds/homepage-mobile.png');
+  background-position: center top;
+  background-attachment: scroll;
+  }
+   
   .world-sidebar {
     width: min(285px, 82vw);
     padding: 25px 18px;
