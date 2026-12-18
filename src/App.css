@@ -262,7 +262,6 @@ background-attachment: fixed;
 }
 
 .menu-trigger img {
-  display: none;
   width: 45px !important;
   height: 45px !important;
 }
