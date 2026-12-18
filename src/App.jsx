@@ -250,7 +250,12 @@ function App() {
                   className={`task-card glass ${completedTasks.includes(index) ? 'task-complete' : ''}`}
                   onClick={() => toggleTask(index)}
                 >
-                  <span className="task-icon">{task.icon}</span>
+                  <span className="task-icon">
+  <img
+    src={`/assets/icons/${['chat.png', 'play.png', 'memories.png'][index]}`}
+    alt=""
+  />
+</span>
                   <span className="task-copy">
                     <strong>{task.title}</strong>
                     <small>{task.detail}</small>
