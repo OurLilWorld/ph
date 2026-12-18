@@ -832,6 +832,28 @@ background-attachment: fixed;
   font-weight: 700;
 }
 
+.menu-trigger,
+.notification-button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.menu-trigger:hover,
+.notification-button:hover {
+  background: transparent !important;
+}
+
+.menu-trigger img,
+.notification-button img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
 .mobile-overlay {
   display: none;
 }
