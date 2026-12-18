@@ -3,14 +3,14 @@ import { useState } from 'react';
 import './App.css';
 
 const navigation = [
-  { label: 'Home', icon: '⌂' },
-  { label: 'Chat', icon: '♡' },
-  { label: 'Play', icon: '✧' },
-  { label: 'Memories', icon: '▧' },
+  { label: 'Home', icon: 'home.png' },
+  { label: 'Chat', icon: 'chat.png' },
+  { label: 'Play', icon: 'play.png' },
+  { label: 'Memories', icon: 'memories.png' },
   { divider: true },
-  { label: 'Growth', icon: '♧' },
-  { label: 'Achievements', icon: '♕' },
-  { label: 'Settings', icon: '⚙' },
+  { label: 'Growth', icon: 'growth.png' },
+  { label: 'Achievements', icon: 'achievements.png' },
+  { label: 'Settings', icon: 'settings.png' },
 ];
 
 const dailyTasks = [
@@ -73,7 +73,7 @@ function App() {
                   setMenuOpen(false);
                 }}
               >
-                <span className="nav-icon">{item.icon}</span>
+                <img className="nav-icon" src={`/assets/icons/${item.icon}`} alt=""/>
                 <span>{item.label}</span>
                 {activePage === item.label && <span className="active-dot" />}
               </button>
