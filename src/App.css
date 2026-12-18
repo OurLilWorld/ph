@@ -694,6 +694,12 @@ background-attachment: fixed;
   font-size: 21px;
 }
 
+.task-icon img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
 .task-copy {
   display: flex;
   flex: 1;
