@@ -769,6 +769,7 @@ background-attachment: fixed;
   width: 45px;
   height: 45px;
   margin-bottom: 3px;
+  margin-inline: auto;
   background: transparent;
   border: none;
   border-radius: 0;
