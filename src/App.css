@@ -19,11 +19,10 @@
   color: var(--home-text);
 
   background-image: url('/assets/backgrounds/homepage-desktop.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
+  background-size: 100% 100%;
+background-position: center;
+background-repeat: no-repeat;
+background-attachment: fixed;
 
 /* GLASS SURFACES */
 
@@ -831,8 +830,10 @@
 
   .world-home {
   background-image: url('/assets/backgrounds/homepage-mobile.png');
-  background-position: center top;
-  background-attachment: scroll;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   }
    
   .world-sidebar {
