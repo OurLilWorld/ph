@@ -273,17 +273,23 @@ function App() {
 
             <div className="quick-grid">
               <button className="quick-card glass" onClick={() => setActivePage('Chat')}>
-                <span className="quick-icon quick-pink">♡</span>
+                <span className="quick-icon quick-pink">
+                  <img src="/assets/icons/chat.png" alt="" />
+                </span>
                 <strong>Chat</strong>
                 <small>Talk together</small>
               </button>
               <button className="quick-card glass" onClick={() => setActivePage('Play')}>
-                <span className="quick-icon quick-lavender">✧</span>
+                <span className="quick-icon quick-lavender">
+                  <img src="/assets/icons/play.png" alt="" />
+                </span>
                 <strong>Play</strong>
                 <small>Have fun together</small>
               </button>
               <button className="quick-card glass" onClick={() => setActivePage('Memories')}>
-                <span className="quick-icon quick-blue">▧</span>
+                <span className="quick-icon quick-blue">
+                  <img src="/assets/icons/memories.png" alt="" />
+                </span>
                 <strong>Memories</strong>
                 <small>Keep little moments</small>
               </button>
