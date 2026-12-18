@@ -257,6 +257,8 @@ background-attachment: fixed;
 
 .menu-trigger {
   display: none;
+  width: 45px !important;
+  height: 45px !important;
 }
 
 .caretaker-button {
