@@ -1,149 +1,310 @@
 
+import { useState } from 'react';
 import './App.css';
 
+const navigation = [
+  { label: 'Home', icon: '⌂' },
+  { label: 'Chat', icon: '♡' },
+  { label: 'Play', icon: '✧' },
+  { label: 'Memories', icon: '▧' },
+  { divider: true },
+  { label: 'Growth', icon: '♧' },
+  { label: 'Achievements', icon: '♕' },
+  { label: 'Settings', icon: '⚙' },
+];
+
+const dailyTasks = [
+  { title: 'Say hello to your little world', detail: 'Send a message together', icon: '♡' },
+  { title: 'Play a little game', detail: 'Enjoy an activity together', icon: '✧' },
+  { title: 'Create a memory', detail: 'Save a special moment', icon: '▧' },
+];
+
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activePage, setActivePage] = useState('Home');
+  const [caretakersOpen, setCaretakersOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [hatched, setHatched] = useState(false);
+  const [completedTasks, setCompletedTasks] = useState([]);
+
+  const toggleTask = (index) => {
+    setCompletedTasks((previous) =>
+      previous.includes(index)
+        ? previous.filter((item) => item !== index)
+        : [...previous, index]
+    );
+  };
+
   return (
-    <main className="landing-page">
+    <main className="world-home">
+      {menuOpen && (
+        <button
+          className="mobile-overlay"
+          aria-label="Close navigation"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
 
-      {/* Navigation */}
-      <header className="top-nav glass">
-        <a href="#" className="brand">
-          <span className="brand-icon">✿</span>
-          Our Little World
-        </a>
+      <aside className={`world-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+        <div className="sidebar-brand">
+          <div className="world-emblem">✧</div>
+          <span>Our Little World</span>
+          <button
+            className="sidebar-close"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+          >
+            ×
+          </button>
+        </div>
 
-        <nav className="nav-links">
-          <a href="#about">Our World</a>
-          <a href="#features">Features</a>
+        <div className="sidebar-label">YOUR WORLD</div>
+
+        <nav className="sidebar-navigation">
+          {navigation.map((item, index) =>
+            item.divider ? (
+              <div className="nav-divider" key={`divider-${index}`} />
+            ) : (
+              <button
+                key={item.label}
+                className={`nav-item ${activePage === item.label ? 'active' : ''}`}
+                onClick={() => {
+                  setActivePage(item.label);
+                  setMenuOpen(false);
+                }}
+              >
+                <span className="nav-icon">{item.icon}</span>
+                <span>{item.label}</span>
+                {activePage === item.label && <span className="active-dot" />}
+              </button>
+            )
+          )}
         </nav>
 
-        <a href="#begin" className="nav-button">
-          Get Started ✨
-        </a>
-      </header>
-
-      {/* Hero */}
-      <section className="hero-section">
-
-        <div className="hero-decoration flower-one">✿</div>
-        <div className="hero-decoration sparkle-one">✧</div>
-        <div className="hero-decoration sparkle-two">✦</div>
-        <div className="hero-decoration butterfly">🦋</div>
-
-        <div className="hero-content">
-          <span className="eyebrow">
-            ✨ A little world made for two ✨
-          </span>
-
-          <h1>
-            Your own little
-            <span> world of wonder.</span>
-          </h1>
-
-          <p>
-            Create a magical world, raise a special companion
-            together, and fill your days with little adventures,
-            laughter, and beautiful memories.
-          </p>
-
-          <a href="#features" className="hero-button">
-            Discover Our World
-            <span>→</span>
-          </a>
-
-          <div className="hero-note">
-            Made for two caretakers and one little companion ♡
+        <div className="sidebar-bottom">
+          <div className="sidebar-world-note">
+            <span>✦</span>
+            <p>A little world made for two.</p>
           </div>
         </div>
+      </aside>
 
-        {/* Fantasy illustration placeholder */}
-        <div className="fantasy-scene">
-          <div className="scene-cloud cloud-left">☁</div>
-          <div className="scene-cloud cloud-right">☁</div>
-
-          <div className="scene-sun">☀</div>
-
-          <div className="scene-hill hill-back"></div>
-          <div className="scene-hill hill-front"></div>
-
-          <div className="scene-flower flower-left">🌷</div>
-          <div className="scene-flower flower-right">🌼</div>
-          <div className="scene-butterfly">🦋</div>
-
-          <div className="scene-caption glass">
-            <span>♡</span>
-            A world full of little wonders
+      <section className="world-main">
+        <header className="world-header">
+          <div className="header-left">
+            <button
+              className="icon-button menu-trigger"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              ☰
+            </button>
+            <div>
+              <p className="header-greeting">YOUR SHARED LITTLE WORLD</p>
+              <h1>Our Little World</h1>
+            </div>
           </div>
+
+          <div className="header-actions">
+            <button
+              className="caretaker-button glass"
+              onClick={() => setCaretakersOpen(!caretakersOpen)}
+            >
+              <span className="avatar-pair">
+                <span className="avatar avatar-one">♡</span>
+                <span className="avatar avatar-two">✿</span>
+              </span>
+              <span className="caretaker-label">Caretakers</span>
+              <span className="small-chevron">⌄</span>
+            </button>
+
+            <button
+              className="icon-button notification-button glass"
+              onClick={() => setNotificationsOpen(!notificationsOpen)}
+              aria-label="Notifications"
+            >
+              ♧
+              <span className="notification-dot" />
+            </button>
+          </div>
+        </header>
+
+        {caretakersOpen && (
+          <section className="floating-panel caretaker-panel glass">
+            <div className="panel-heading">
+              <div>
+                <span className="panel-eyebrow">YOUR LITTLE TEAM</span>
+                <h3>Two caretakers ♡</h3>
+              </div>
+              <button onClick={() => setCaretakersOpen(false)}>×</button>
+            </div>
+            <div className="caretaker-profile">
+              <span className="avatar avatar-one">♡</span>
+              <div><strong>Caretaker One</strong><small>World creator</small></div>
+            </div>
+            <div className="caretaker-profile">
+              <span className="avatar avatar-two">✿</span>
+              <div><strong>Caretaker Two</strong><small>World caretaker</small></div>
+            </div>
+            <p className="panel-note">Your world is shared between both caretakers.</p>
+          </section>
+        )}
+
+        {notificationsOpen && (
+          <section className="floating-panel notification-panel glass">
+            <div className="panel-heading">
+              <div>
+                <span className="panel-eyebrow">LITTLE UPDATES</span>
+                <h3>Notifications</h3>
+              </div>
+              <button onClick={() => setNotificationsOpen(false)}>×</button>
+            </div>
+            <div className="empty-notifications">
+              <span>✧</span>
+              <strong>Nothing new for now</strong>
+              <p>Your little world is peaceful.</p>
+            </div>
+          </section>
+        )}
+
+        <div className="world-content">
+          <section className="world-stats">
+            <article className="stat-card glass">
+              <span className="stat-icon">☼</span>
+              <div>
+                <span className="stat-label">WORLD DAY</span>
+                <strong>Day 1</strong>
+              </div>
+            </article>
+            <article className="stat-card glass">
+              <span className="stat-icon streak-icon">♨</span>
+              <div>
+                <span className="stat-label">SHARED STREAK</span>
+                <strong>0 days</strong>
+              </div>
+            </article>
+          </section>
+
+          <section className="pet-world glass">
+            <div className="pet-world-heading">
+              <span className="world-tag">✦ YOUR MAGICAL WORLD ✦</span>
+              <span className="world-day-label">A new story begins</span>
+            </div>
+
+            <div className="pet-scene">
+              <div className="scene-sparkle sparkle-a">✧</div>
+              <div className="scene-sparkle sparkle-b">✦</div>
+              <div className="scene-sparkle sparkle-c">✧</div>
+
+              <div className="pet-placeholder">
+                {hatched ? (
+                  <div className="hatched-placeholder">
+                    <span className="pet-symbol">🐰</span>
+                    <span className="pet-caption">Your little companion</span>
+                  </div>
+                ) : (
+                  <div className="egg-placeholder">
+                    <div className="egg-glow" />
+                    <span className="egg-symbol">🥚</span>
+                    <span className="egg-caption">A little life is waiting...</span>
+                  </div>
+                )}
+              </div>
+
+              {!hatched && (
+                <div className="egg-progress">
+                  <div className="progress-heading">
+                    <span>Our hatching journey</span>
+                    <strong>{completedTasks.length}/3 shared days</strong>
+                  </div>
+                  <div className="progress-track">
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${Math.min(completedTasks.length / 3 * 100, 100)}%` }}
+                    />
+                  </div>
+                  <p>Complete three shared streak days to welcome your companion.</p>
+                </div>
+              )}
+            </div>
+
+            <div className="pet-world-footer">
+              <span>♡</span>
+              <p>{hatched ? 'A new adventure awaits the three of you.' : 'Your little story is just beginning.'}</p>
+            </div>
+          </section>
+
+          <section className="daily-section">
+            <div className="section-title-row">
+              <div>
+                <span className="section-eyebrow">GROW CLOSER EVERY DAY</span>
+                <h2>Today's little activities</h2>
+              </div>
+              <span className="task-count">{completedTasks.length}/3</span>
+            </div>
+
+            <div className="task-list">
+              {dailyTasks.map((task, index) => (
+                <button
+                  key={task.title}
+                  className={`task-card glass ${completedTasks.includes(index) ? 'task-complete' : ''}`}
+                  onClick={() => toggleTask(index)}
+                >
+                  <span className="task-icon">{task.icon}</span>
+                  <span className="task-copy">
+                    <strong>{task.title}</strong>
+                    <small>{task.detail}</small>
+                  </span>
+                  <span className="task-check">
+                    {completedTasks.includes(index) ? '✓' : '○'}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="quick-section">
+            <div className="section-title-row">
+              <div>
+                <span className="section-eyebrow">SPEND A LITTLE TIME TOGETHER</span>
+                <h2>Explore your world</h2>
+              </div>
+            </div>
+
+            <div className="quick-grid">
+              <button className="quick-card glass" onClick={() => setActivePage('Chat')}>
+                <span className="quick-icon quick-pink">♡</span>
+                <strong>Chat</strong>
+                <small>Talk together</small>
+              </button>
+              <button className="quick-card glass" onClick={() => setActivePage('Play')}>
+                <span className="quick-icon quick-lavender">✧</span>
+                <strong>Play</strong>
+                <small>Have fun together</small>
+              </button>
+              <button className="quick-card glass" onClick={() => setActivePage('Memories')}>
+                <span className="quick-icon quick-blue">▧</span>
+                <strong>Memories</strong>
+                <small>Keep little moments</small>
+              </button>
+            </div>
+          </section>
+
+          <footer className="world-footer">
+            Made of little moments and shared memories ♡
+          </footer>
         </div>
+
+        <button
+          className="dev-preview-button"
+          onClick={() => setHatched(!hatched)}
+        >
+          Preview: {hatched ? 'Egg stage' : 'Hatched stage'}
+        </button>
       </section>
-
-      {/* Features */}
-      <section className="features-section" id="features">
-        <div className="section-heading">
-          <span>THE MAGIC BEGINS HERE</span>
-          <h2>Little moments, big memories.</h2>
-          <p>
-            Every little adventure becomes part of your story.
-          </p>
-        </div>
-
-        <div className="feature-grid">
-
-          <article className="feature-card glass">
-            <div className="feature-icon pink">💗</div>
-            <h3>One Shared World</h3>
-            <p>
-              Build a world together with someone special
-              and share the journey.
-            </p>
-          </article>
-
-          <article className="feature-card glass">
-            <div className="feature-icon lavender">🐰</div>
-            <h3>Your Little Companion</h3>
-            <p>
-              Meet a unique companion with its own
-              personality, dreams, and memories.
-            </p>
-          </article>
-
-          <article className="feature-card glass">
-            <div className="feature-icon blue">🎮</div>
-            <h3>Play Together</h3>
-            <p>
-              Enjoy mini-games, creative activities,
-              and little daily adventures.
-            </p>
-          </article>
-
-          <article className="feature-card glass">
-            <div className="feature-icon green">📖</div>
-            <h3>Keep Your Memories</h3>
-            <p>
-              Save milestones and special moments
-              from your shared world.
-            </p>
-          </article>
-
-        </div>
-      </section>
-
-      {/* Closing section */}
-      <section className="closing-section glass" id="begin">
-        <span className="closing-star">✧</span>
-        <h2>Every little world has a story.</h2>
-        <p>
-          Yours is waiting to begin.
-        </p>
-        <span className="closing-heart">♡</span>
-      </section>
-
-      <footer className="site-footer">
-        Made with love in Our Little World 🌷
-      </footer>
-
     </main>
   );
 }
 
 export default App;
+      
