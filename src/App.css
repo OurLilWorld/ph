@@ -688,10 +688,9 @@ background-attachment: fixed;
   width: 42px;
   height: 42px;
   flex: 0 0 42px;
-  color: #a17eaa;
-  background: rgba(249,229,240,.8);
-  border-radius: 15px;
-  font-size: 21px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .task-icon img {
@@ -767,11 +766,12 @@ background-attachment: fixed;
 .quick-icon {
   display: grid;
   place-items: center;
-  width: 39px;
-  height: 39px;
+  width: 45px;
+  height: 45px;
   margin-bottom: 3px;
-  border-radius: 14px;
-  font-size: 21px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
 }
 
 .quick-icon img {
@@ -780,19 +780,10 @@ background-attachment: fixed;
   object-fit: contain;
 }
 
-.quick-pink {
-  color: #bd83a5;
-  background: #f8e1ed;
-}
-
-.quick-lavender {
-  color: #957db9;
-  background: #e9e0fa;
-}
-
+.quick-pink,
+.quick-lavender,
 .quick-blue {
-  color: #7799bb;
-  background: #dcecf9;
+  background: transparent;
 }
 
 .quick-card strong {
