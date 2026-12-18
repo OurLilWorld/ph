@@ -557,6 +557,17 @@ background-attachment: fixed;
   animation: home-float 4s ease-in-out infinite;
 }
 
+.egg-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(260px, 75vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 13px rgba(120, 90, 130, 0.15));
+  animation: home-float 4s ease-in-out infinite;
+}
+
 .pet-symbol {
   font-size: 100px;
 }
