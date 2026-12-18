@@ -766,6 +766,7 @@ background-attachment: fixed;
 .quick-icon {
   display: grid;
   place-items: center;
+  text-align: center;
   width: 45px;
   height: 45px;
   margin-bottom: 3px;
