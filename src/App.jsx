@@ -340,22 +340,31 @@ const toggleMusic = async () => {
             </div>
 
             <div className="quick-grid">
-              <button className="quick-card glass" onClick={() => setActivePage('Chat')}>
+              <button className="quick-card glass" onClick={() => {
+  playSfx('ui-card-tap');
+  setActivePage('Chat');
+}}>
                 <span className="quick-icon quick-pink">
                   <img src="/assets/icons/chat.png" alt="" />
                 </span>
                 <strong>Chat</strong>
                 <small>Talk together</small>
               </button>
-              <button className="quick-card glass" onClick={() => setActivePage('Play')}>
-                <span className="quick-icon quick-lavender">
+              <button className="quick-card glass" onClick={() => {
+  playSfx('ui-card-tap');
+  setActivePage('Play');
+}}>
+              <span className="quick-icon quick-lavender">
                   <img src="/assets/icons/play.png" alt="" />
                 </span>
                 <strong>Play</strong>
                 <small>Have fun together</small>
               </button>
-              <button className="quick-card glass" onClick={() => setActivePage('Memories')}>
-                <span className="quick-icon quick-blue">
+              <button className="quick-card glass" onClick={() => {
+  playSfx('ui-card-tap');
+  setActivePage('Memories');
+}}>
+              <span className="quick-icon quick-blue">
                   <img src="/assets/icons/memories.png" alt="" />
                 </span>
                 <strong>Memories</strong>
