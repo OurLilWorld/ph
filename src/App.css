@@ -598,10 +598,11 @@ background-attachment: fixed;
   width: min(210px, 58vw);
   height: auto;
   object-fit: contain;
-   opacity: 0.50;
+   opacity: 0.70;
   filter: drop-shadow(0 12px 13px rgba(120, 90, 130, 0.15));
-  animation: home-float 4s ease-in-out infinite;
-   animation: egg-shake 3s ease-in-out infinite;
+  animation: home-float 4s ease-in-out infinite,
+           egg-shake 4s ease-in-out infinite;
+transform-origin: center bottom;
 transform-origin: center bottom;
 }
 
