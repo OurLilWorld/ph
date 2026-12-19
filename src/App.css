@@ -468,6 +468,14 @@ background-attachment: fixed;
   font-size: 23px;
 }
 
+.stat-image {
+  display: block;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  object-fit: contain;
+}
+
 .streak-icon {
   color: #c28e9c;
   background: rgba(255,232,220,.85);
