@@ -598,6 +598,7 @@ background-attachment: fixed;
   width: min(210px, 58vw);
   height: auto;
   object-fit: contain;
+   opacity: 0.65;
   filter: drop-shadow(0 12px 13px rgba(120, 90, 130, 0.15));
   animation: home-float 4s ease-in-out infinite;
 }
@@ -905,6 +906,40 @@ background-attachment: fixed;
 @keyframes home-sparkle {
   0%, 100% { opacity: .45; transform: scale(.85); }
   50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes egg-shake {
+  0%, 65%, 100% {
+    transform: rotate(0deg);
+  }
+
+  68% {
+    transform: rotate(-5deg);
+  }
+
+  71% {
+    transform: rotate(5deg);
+  }
+
+  74% {
+    transform: rotate(-4deg);
+  }
+
+  77% {
+    transform: rotate(4deg);
+  }
+
+  80% {
+    transform: rotate(-2deg);
+  }
+
+  83% {
+    transform: rotate(2deg);
+  }
+
+  86% {
+    transform: rotate(0deg);
+  }
 }
 
 /* TABLET */
