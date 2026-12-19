@@ -365,6 +365,16 @@ const toggleMusic = async () => {
 
         
       </section>
+
+         <button
+  className="music-toggle"
+  onClick={toggleMusic}
+  aria-label={musicPlaying ? "Pause background music" : "Play background music"}
+  title={musicPlaying ? "Pause music" : "Play music"}
+>
+  {musicPlaying ? "🔊" : "🔇"}
+</button>
+      
     </main>
   );
 }
