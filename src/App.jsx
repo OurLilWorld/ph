@@ -219,7 +219,7 @@ function App() {
                 <div className="egg-progress">
                   <div className="progress-heading">
                     <span>Our hatching journey</span>
-                    <strong>{completedTasks.length}/3 shared days</strong>
+                    <strong>0/3 shared days</strong>
                   </div>
                   <div className="progress-track">
                     <div
