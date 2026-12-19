@@ -366,7 +366,15 @@ const toggleMusic = async () => {
         
       </section>
 
-         <button
+         {!musicPlaying && (
+  <img
+    className="music-hint"
+    src="/assets/music-hint.png"
+    alt="Tap to play music if it doesn't start automatically."
+  />
+)}
+
+<button
   className="music-toggle"
   onClick={toggleMusic}
   aria-label={musicPlaying ? "Pause background music" : "Play background music"}
