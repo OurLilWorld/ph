@@ -47,7 +47,11 @@ function App() {
 
       <aside className={`world-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
-          <div className="world-emblem">✧</div>
+          <img
+  className="world-emblem"
+  src="/assets/icons/world.png"
+  alt="Our Little World"
+/>
           <span>Our Little World</span>
           <button
             className="sidebar-close"
