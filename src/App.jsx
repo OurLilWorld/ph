@@ -24,6 +24,35 @@ function App() {
   const audioRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicVolume, setMusicVolume] = useState(0.35);
+
+    useEffect(() => {
+  const audio = audioRef.current;
+  if (!audio) return;
+
+  audio.volume = musicVolume;
+
+  audio.play()
+    .then(() => setMusicPlaying(true))
+    .catch(() => setMusicPlaying(false));
+}, []);
+
+const toggleMusic = async () => {
+  const audio = audioRef.current;
+  if (!audio) return;
+
+  if (audio.paused) {
+    try {
+      await audio.play();
+      setMusicPlaying(true);
+    } catch {
+      setMusicPlaying(false);
+    }
+  } else {
+    audio.pause();
+    setMusicPlaying(false);
+  }
+};
+  
   const [activePage, setActivePage] = useState('Home');
   const [caretakersOpen, setCaretakersOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
