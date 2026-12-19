@@ -4,6 +4,33 @@
    Dreamy Pastel Fantasy · Glassmorphism
 ======================================== */
 
+/* Remove blue tap highlight */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove image focus outline */
+img {
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Remove focus highlight from clickable images */
+img:focus,
+img:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Remove default button styling around images */
+button:focus,
+button:active {
+  outline: none;
+  box-shadow: none;
+}
+
 .world-home {
   --home-pink: #e9bfd5;
   --home-lavender: #cbb8eb;
