@@ -85,16 +85,23 @@ background-attachment: fixed;
 
 .world-sidebar {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 18px auto 18px 18px;
   z-index: 30;
+
   display: flex;
   flex-direction: column;
-  width: 248px;
-  padding: 28px 18px;
-  background: rgba(255, 250, 255, .76);
-  border-right: 1px solid rgba(255,255,255,.8);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+
+  width: 220px;
+  padding: 25px 16px;
+
+  background: rgba(220, 238, 255, 0.24);
+  border: 1px solid rgba(225, 242, 255, 0.48);
+  border-radius: 28px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 32px rgba(54, 105, 160, 0.14);
 }
 
 .sidebar-brand {
