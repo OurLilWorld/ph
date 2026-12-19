@@ -203,8 +203,8 @@ const toggleMusic = async () => {
             </div>
             <div className="caretaker-profile">
               <span className="avatar avatar-one">♡</span>
-              <div><strong>Caretaker One</strong><small>World creator</small>setNotificationsOpen/div>
-            <div className="caretaker-profile">
+              <div><strong>Caretaker One</strong><small>World creator</small></div>
+              <div className="caretaker-profile">
               <span className="avatar avatar-two">✿</span>
               <div><strong>Caretaker Two</strong><small>World caretaker</small></div>
             </div>
