@@ -224,7 +224,7 @@ function App() {
                   <div className="progress-track">
                     <div
                       className="progress-fill"
-                      style={{ width: `${Math.min(completedTasks.length / 3 * 100, 100)}%` }}
+                      style={{ width: '0%' }}
                     />
                   </div>
                   <p>Complete three shared streak days to welcome your companion.</p>
