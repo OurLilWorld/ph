@@ -108,15 +108,15 @@ background-attachment: fixed;
 }
 
 .world-emblem {
-  display: grid;
-  place-items: center;
+  display: block;
   flex: 0 0 39px;
+  width: 39px;
   height: 39px;
-  color: white;
-  font-size: 20px;
-  background: linear-gradient(135deg, #e6b9d2, #bca8e6);
-  border-radius: 15px;
-  box-shadow: 0 5px 15px rgba(185,155,219,.28);
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .sidebar-close {
