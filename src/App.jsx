@@ -24,6 +24,11 @@ function App() {
   const audioRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicVolume, setMusicVolume] = useState(0.35);
+  const playSfx = (file) => {
+  const sound = new Audio(`/assets/audio/${file}.mp3`);
+  sound.volume = 0.5;
+  sound.play().catch(() => {});
+};
 
     useEffect(() => {
   const audio = audioRef.current;
