@@ -1228,8 +1228,8 @@ transform-origin: center bottom;
 .music-hint {
   position: fixed;
   right: 12px;
-  bottom: 57px;
-  z-index: 85;
+  bottom: 45px;
+  z-index: 99;
   width: min(300px, 60vw);
   height: auto;
   object-fit: contain;
