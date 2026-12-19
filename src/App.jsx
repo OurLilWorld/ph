@@ -185,7 +185,7 @@ function App() {
             </article>
           </section>
 
-          <section className="pet-world glass">
+          <section className="pet-world">
             <div className="pet-world-heading">
               <span className="world-tag">✦ YOUR MAGICAL WORLD ✦</span>
               <span className="world-day-label">A new story begins</span>
