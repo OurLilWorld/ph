@@ -1229,10 +1229,9 @@ transform-origin: center bottom;
   position: fixed;
   right: 12px;
   bottom: 57px;
-  z-index: 99;
+  z-index: 85;
   width: min(300px, 60vw);
   height: auto;
-  opacity: 0.65;
   object-fit: contain;
   pointer-events: none;
   animation: music-hint-appear 0.5s ease both;
@@ -1244,7 +1243,7 @@ transform-origin: center bottom;
     transform: translateY(10px);
   }
   to {
-    opacity: 0.65;
+    opacity: 0.85;
     transform: translateY(0);
   }
 }
