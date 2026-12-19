@@ -170,7 +170,11 @@ function App() {
         <div className="world-content">
           <section className="world-stats">
             <article className="stat-card glass">
-              <span className="stat-icon">☼</span>
+              <img
+  className="stat-image"
+  src="/assets/icons/world-day.png"
+  alt="World Day"
+/>
               <div>
                 <span className="stat-label">WORLD DAY</span>
                 <strong>Day 1</strong>
