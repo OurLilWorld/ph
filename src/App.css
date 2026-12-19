@@ -373,8 +373,7 @@ background-attachment: fixed;
 .panel-heading button {
   color: #8f7b98;
   background: transparent;
-  font-size: 23px;
-}
+  font-siznimation:}
 
 .panel-eyebrow,
 .section-eyebrow {
@@ -600,9 +599,7 @@ background-attachment: fixed;
   object-fit: contain;
    opacity: 0.70;
   filter: drop-shadow(0 12px 13px rgba(120, 90, 130, 0.15));
-  animation: home-float 4s ease-in-out infinite,
-           egg-shake 4s ease-in-out infinite;
-transform-origin: center bottom;
+  animation: egg-motion 4s ease-in-out infinite;
 transform-origin: center bottom;
 }
 
@@ -901,49 +898,42 @@ transform-origin: center bottom;
 
 /* ANIMATIONS */
 
-@keyframes home-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
-}
-
 @keyframes home-sparkle {
   0%, 100% { opacity: .45; transform: scale(.85); }
   50% { opacity: 1; transform: scale(1.15); }
 }
 
-@keyframes egg-shake {
+@keyframes egg-motion {
   0%, 65%, 100% {
-    transform: rotate(0deg);
+    transform: translateY(0) rotate(0deg);
+  }
+
+  20%, 45% {
+    transform: translateY(-12px) rotate(0deg);
   }
 
   68% {
-    transform: rotate(-5deg);
+    transform: translateY(-10px) rotate(-5deg);
   }
 
   71% {
-    transform: rotate(5deg);
+    transform: translateY(-8px) rotate(5deg);
   }
 
   74% {
-    transform: rotate(-4deg);
+    transform: translateY(-6px) rotate(-4deg);
   }
 
   77% {
-    transform: rotate(4deg);
-  }
-
-  80% {
-    transform: rotate(-2deg);
+    transform: translateY(-4px) rotate(4deg);
   }
 
   83% {
-    transform: rotate(2deg);
-  }
-
-  86% {
-    transform: rotate(0deg);
+    transform: translateY(-2px) rotate(0deg);
   }
 }
+
+
 
 /* TABLET */
 
