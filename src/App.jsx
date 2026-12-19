@@ -380,7 +380,11 @@ const toggleMusic = async () => {
   aria-label={musicPlaying ? "Pause background music" : "Play background music"}
   title={musicPlaying ? "Pause music" : "Play music"}
 >
-  {musicPlaying ? "🔊" : "🔇"}
+  <img
+  src="/assets/icons/music-speaker.png"
+  alt=""
+  className="music-speaker-icon"
+/>
 </button>
       
     </main>
