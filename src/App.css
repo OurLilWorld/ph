@@ -568,7 +568,7 @@ background-attachment: fixed;
   position: relative;
   z-index: 1;
   display: block;
-  width: min(260px, 75vw);
+  width: min(210px, 58vw);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 12px 13px rgba(120, 90, 130, 0.15));
@@ -581,18 +581,21 @@ background-attachment: fixed;
 
 .egg-caption,
 .pet-caption {
-  color: #8e7899;
+  color: #493451;
   font-family: 'Playfair Display', serif;
   font-size: 17px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
 }
 
 .egg-progress {
   width: min(100%, 390px);
   margin-top: 14px;
   padding: 16px 18px;
-  background: rgba(255,255,255,.53);
-  border: 1px solid rgba(255,255,255,.75);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 21px;
+  box-shadow: 0 5px 20px rgba(80, 55, 100, 0.08);
 }
 
 .progress-heading {
@@ -624,7 +627,7 @@ background-attachment: fixed;
   transition: width 300ms ease;
 }
 
-.egg-progress p {
+.egg-caption {
   font-size: 10px;
   line-height: 1.5;
 }
