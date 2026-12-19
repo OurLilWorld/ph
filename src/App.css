@@ -166,15 +166,19 @@ background-attachment: fixed;
 }
 
 .nav-item:hover {
-  color: var(--home-text);
-  background: rgba(255,255,255,.55);
+  color: #315f91;
+  background: rgba(220, 238, 255, 0.38);
   transform: translateX(2px);
 }
 
 .nav-item.active {
-  color: #70566f;
-  background: linear-gradient(110deg, rgba(249,229,240,.95), rgba(233,221,251,.8));
-  box-shadow: 0 5px 15px rgba(170,135,180,.12);
+  color: #285b91;
+  background: linear-gradient(
+    110deg,
+    rgba(205, 230, 255, 0.78),
+    rgba(225, 240, 255, 0.52)
+  );
+  box-shadow: 0 5px 15px rgba(75, 135, 195, 0.14);
 }
 
 .nav-icon {
