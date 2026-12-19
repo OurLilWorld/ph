@@ -69,6 +69,15 @@ const toggleMusic = async () => {
 
   return (
     <main className="world-home">
+
+       <audio
+          ref={audioRef}
+          src="/assets/audio/homepage-bgm.mp3"
+          autoPlay
+          loop
+          preload="auto"
+       />
+      
       {menuOpen && (
         <button
           className="mobile-overlay"
