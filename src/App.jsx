@@ -310,12 +310,7 @@ function App() {
           </footer>
         </div>
 
-        <button
-          className="dev-preview-button"
-          onClick={() => setHatched(!hatched)}
-        >
-          Preview: {hatched ? 'Egg stage' : 'Hatched stage'}
-        </button>
+        
       </section>
     </main>
   );
