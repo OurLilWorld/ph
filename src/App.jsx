@@ -181,7 +181,11 @@ function App() {
               </div>
             </article>
             <article className="stat-card glass">
-              <span className="stat-icon streak-icon">♨</span>
+              <img
+  className="stat-image"
+  src="/assets/streaks/streak-locked.png"
+  alt="Shared Streak"
+/>
               <div>
                 <span className="stat-label">SHARED STREAK</span>
                 <strong>0 days</strong>
