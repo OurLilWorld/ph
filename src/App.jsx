@@ -119,9 +119,10 @@ const toggleMusic = async () => {
                 key={item.label}
                 className={`nav-item ${activePage === item.label ? 'active' : ''}`}
                 onClick={() => {
+                  playSfx('ui-click');
                   setActivePage(item.label);
                   setMenuOpen(false);
-                }}
+                  }}
               >
                 <img className="nav-icon" src={`/assets/icons/${item.icon}`} alt=""/>
                 <span>{item.label}</span>
