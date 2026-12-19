@@ -101,7 +101,10 @@ const toggleMusic = async () => {
           <span>Our Little World</span>
           <button
             className="sidebar-close"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+  playSfx('ui-whoosh');
+  setMenuOpen(false);
+}}
             aria-label="Close menu"
           >
             ×
@@ -145,7 +148,10 @@ const toggleMusic = async () => {
           <div className="header-left">
             <button
               className="icon-button menu-trigger"
-              onClick={() => setMenuOpen(true)}
+              onClick={() => {
+  playSfx('ui-whoosh');
+  setMenuOpen(true);
+}}
               aria-label="Open menu"
             >
               <img src="/assets/icons/menu.png" alt="" />
@@ -159,8 +165,11 @@ const toggleMusic = async () => {
           <div className="header-actions">
             <button
               className="caretaker-button glass"
-              onClick={() => setCaretakersOpen(!caretakersOpen)}
-            >
+              onClick={() => {
+  playSfx('ui-pop');
+  setCaretakersOpen(!caretakersOpen);
+}}
+              >
               <span className="avatar-pair">
                 <span className="avatar avatar-one">♡</span>
                 <span className="avatar avatar-two">✿</span>
@@ -313,8 +322,11 @@ const toggleMusic = async () => {
                 <button
                   key={task.title}
                   className={`task-card glass ${completedTasks.includes(index) ? 'task-complete' : ''}`}
-                  onClick={() => toggleTask(index)}
-                >
+                  onClick={() => {
+  playSfx('ui-card-tap');
+  toggleTask(index);
+}}
+                  >
                   <span className="task-icon">
   <img
     src={`/assets/icons/${['chat.png', 'play.png', 'memories.png'][index]}`}
