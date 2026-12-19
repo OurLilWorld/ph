@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import './App.css';
 
 const navigation = [
@@ -21,6 +21,9 @@ const dailyTasks = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const audioRef = useRef(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicVolume, setMusicVolume] = useState(0.35);
   const [activePage, setActivePage] = useState('Home');
   const [caretakersOpen, setCaretakersOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
