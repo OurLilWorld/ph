@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import './LoginPage.css';
 
-export default function LoginPage() {
+export default function LoginPage({ onContinue }) {
   const [mode, setMode] = useState('login');
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
@@ -10,9 +10,11 @@ export default function LoginPage() {
   const isLogin = mode === 'login';
 
   const handleSubmit = (event) => {
-    event.preventDefault();
-    setMessage('Account authentication will be connected later.');
-  };
+  event.preventDefault();
+  if (onContinue) {
+    onContinue();
+  }
+};
 
   return (
     <main className="login-page">
