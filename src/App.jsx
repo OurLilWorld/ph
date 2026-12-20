@@ -22,6 +22,9 @@ const dailyTasks = [
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const handleLoadingComplete = () => {
+  setIsLoading(false);
+};
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
