@@ -156,11 +156,25 @@ return (
           )}
         </nav>
 
-        <div className="sidebar-bottom">
+                <div className="sidebar-bottom">
           <div className="sidebar-world-note">
             <span>✦</span>
             <p>A little world made for two.</p>
           </div>
+
+          <button
+            className="sign-out-button"
+            onClick={() => {
+              localStorage.removeItem('olw-demo-session');
+              setShowLogin(true);
+              setIsLoading(false);
+              setMenuOpen(false);
+              setActivePage('Home');
+            }}
+          >
+            <span>↪</span>
+            <span>Sign Out</span>
+          </button>
         </div>
       </aside>
 
