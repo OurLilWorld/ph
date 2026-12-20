@@ -8,57 +8,70 @@ export default function LoginPage({ onContinue }) {
   const [message, setMessage] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
   const isLogin = mode === 'login';
 
   const handleSubmit = (event) => {
-  event.preventDefault();
+    event.preventDefault();
+    setMessage('');
 
-  if (!isLogin && password !== confirmPassword) {
-    setMessage('Passwords do not match. Please try again.');
-    return;
-  }
+    if (!isLogin && password !== confirmPassword) {
+      setMessage('Passwords do not match. Please try again.');
+      return;
+    }
 
-  if (onContinue) {
-    onContinue();
-  }
-};
+    if (onContinue) {
+      onContinue();
+    }
+  };
+
+  const handleModeSwitch = () => {
+    setMode(isLogin ? 'register' : 'login');
+    setMessage('');
+    setPassword('');
+    setConfirmPassword('');
+    setShowPassword(false);
+  };
 
   return (
     <main className="login-page">
       <section className="login-panel">
 
-         <form className="login-form" onSubmit={handleSubmit}>
-  {!isLogin && (
-    <label className="login-field">
-      <span>Display Name</span>
-      <input
-        type="text"
-        placeholder="Enter your display name"
-        required
-      />
-    </label>
-  )}
+        <form className="login-form" onSubmit={handleSubmit}>
 
-  <label className="login-field">
-    <span>Email Address</span>
-    <input
-      type="email"
-      placeholder="Enter your email"
-      required
-    />
-  </label>
-        
+          {!isLogin && (
+            <label className="login-field">
+              <span>Display Name</span>
+              <input
+                type="text"
+                placeholder="Enter your display name"
+                required
+              />
+            </label>
+          )}
+
+          <label className="login-field">
+            <span>Email Address</span>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              required
+            />
+          </label>
+
           <label className="login-field">
             <span>Password</span>
+
             <div className="password-input-wrap">
               <input
-  type={showPassword ? 'text' : 'password'}
-  placeholder="Enter your password"
-  value={password}
-  onChange={(event) => setPassword(event.target.value)}
-  required
-  minLength={8}
-/>
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+                minLength={8}
+              />
+
               <button
                 type="button"
                 className="password-toggle"
@@ -70,27 +83,31 @@ export default function LoginPage({ onContinue }) {
           </label>
 
           {!isLogin && (
-  <label className="login-field">
-    <span>Confirm Password</span>
-    <div className="password-input-wrap">
-      <input
-        type={showPassword ? 'text' : 'password'}
-        placeholder="Confirm your password"
-        value={confirmPassword}
-        onChange={(event) => setConfirmPassword(event.target.value)}
-        required
-        minLength={8}
-      />
-      <button
-        type="button"
-        className="password-toggle"
-        onClick={() => setShowPassword(!showPassword)}
-      >
-        {showPassword ? 'Hide' : 'Show'}
-      </button>
-    </div>
-  </label>
-)}
+            <label className="login-field">
+              <span>Confirm Password</span>
+
+              <div className="password-input-wrap">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Confirm your password"
+                  value={confirmPassword}
+                  onChange={(event) =>
+                    setConfirmPassword(event.target.value)
+                  }
+                  required
+                  minLength={8}
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
+            </label>
+          )}
 
           {isLogin && (
             <div className="login-options">
@@ -98,13 +115,13 @@ export default function LoginPage({ onContinue }) {
                 <input type="checkbox" />
                 <span>Remember me</span>
               </label>
+
               <button
                 type="button"
                 className="text-action"
                 onClick={() =>
-  setMessage('Password recovery will be added later.')
+                  setMessage('Password recovery will be added later.')
                 }
-
               >
                 Forgot password?
               </button>
@@ -121,6 +138,7 @@ export default function LoginPage({ onContinue }) {
               {message}
             </p>
           )}
+
         </form>
 
         <div className="login-switch">
@@ -129,13 +147,8 @@ export default function LoginPage({ onContinue }) {
               ? "Don't have an account?"
               : 'Already have an account?'}
           </span>
-          <button
-            type="button"
-            onClick={() => {
-              setMode(isLogin ? 'register' : 'login');
-              setMessage('');
-            }}
-          >
+
+          <button type="button" onClick={handleModeSwitch}>
             {isLogin ? 'Create an Account' : 'Log In'}
           </button>
         </div>
@@ -143,6 +156,7 @@ export default function LoginPage({ onContinue }) {
         <p className="login-footer">
           Made of little moments and shared memories ♡
         </p>
+
       </section>
     </main>
   );
