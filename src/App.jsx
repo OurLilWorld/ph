@@ -25,6 +25,8 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
 const [termsAccepted, setTermsAccepted] = useState(false);
+const [showWorldSetup, setShowWorldSetup] = useState(false);
+const [worldChoice, setWorldChoice] = useState('');
 const [showLogin, setShowLogin] = useState(() => {
   return localStorage.getItem('olw-demo-session') !== 'active';
 });
@@ -138,8 +140,11 @@ return (
             <button
               className="terms-continue"
               disabled={!termsAccepted}
-              onClick={() => setShowTerms(false)}
-            >
+              onClick={() => {
+  setShowTerms(false);
+  setShowWorldSetup(true);
+}}
+              >
               Continue
             </button>
           </section>
@@ -149,6 +154,73 @@ return (
        {isLoading && (
   <LoadingScreen onComplete={handleLoadingComplete} />
 )}
+
+            {showWorldSetup && (
+        <div className="world-setup-overlay">
+          <section className="world-setup-modal">
+
+            <img
+              className="world-setup-emblem"
+              src="/assets/icons/floating-island.png"
+              alt="Floating island"
+            />
+
+            <p className="world-setup-eyebrow">
+              OUR LITTLE WORLD
+            </p>
+
+            <h2>Your little world awaits.</h2>
+
+            <p className="world-setup-description">
+              A little world made for two, where shared
+              moments become lasting memories.
+            </p>
+
+            <div className="world-choice-list">
+
+              <button
+                className={`world-choice-card ${
+                  worldChoice === 'create' ? 'selected' : ''
+                }`}
+                onClick={() => setWorldChoice('create')}
+              >
+                <span className="world-choice-icon">✧</span>
+
+                <span className="world-choice-copy">
+                  <strong>Create a World</strong>
+                  <small>
+                    Start a new world and invite your
+                    second caretaker.
+                  </small>
+                </span>
+
+                <span className="world-choice-arrow">→</span>
+              </button>
+
+              <button
+                className={`world-choice-card ${
+                  worldChoice === 'join' ? 'selected' : ''
+                }`}
+                onClick={() => setWorldChoice('join')}
+              >
+                <span className="world-choice-icon">⌂</span>
+
+                <span className="world-choice-copy">
+                  <strong>Join a World</strong>
+                  <small>
+                    Enter an invitation code from
+                    an existing caretaker.
+                  </small>
+                </span>
+
+                <span className="world-choice-arrow">→</span>
+              </button>
+
+            </div>
+
+          </section>
+        </div>
+      )}
       
        <audio
           ref={audioRef}
