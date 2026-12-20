@@ -21,8 +21,8 @@ background-color: #c9d9ee;
   background: rgba(255, 255, 255, 0.48);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 30px;
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   box-shadow: 0 12px 45px rgba(50, 65, 110, 0.18);
 }
 
