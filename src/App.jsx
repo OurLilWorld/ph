@@ -1,6 +1,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import './App.css';
+import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
 
 const navigation = [
