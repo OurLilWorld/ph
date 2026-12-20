@@ -989,7 +989,7 @@ transform-origin: center bottom;
     width: min(285px, 82vw);
     padding: 25px 18px;
     transform: translateX(-105%);
-    transition: transform 350ms ease;
+    transition: transform 400ms ease;
     box-shadow: 15px 0 40px rgba(90,65,110,.13);
   }
 
