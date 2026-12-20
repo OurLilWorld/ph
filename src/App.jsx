@@ -73,6 +73,7 @@ const toggleMusic = async () => {
   const [hatched, setHatched] = useState(false);
   const [completedTasks, setCompletedTasks] = useState([]);
   const handleLoginContinue = () => {
+  localStorage.setItem('olw-demo-session', 'active');
   setShowLogin(false);
   setIsLoading(true);
 };
