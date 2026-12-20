@@ -23,7 +23,9 @@ const dailyTasks = [
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
-const [showLogin, setShowLogin] = useState(true);
+const [showLogin, setShowLogin] = useState(() => {
+  return localStorage.getItem('olw-demo-session') !== 'active';
+});
   const handleLoadingComplete = () => {
   setIsLoading(false);
 };
