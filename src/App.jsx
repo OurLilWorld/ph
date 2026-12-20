@@ -70,7 +70,10 @@ const toggleMusic = async () => {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [hatched, setHatched] = useState(false);
   const [completedTasks, setCompletedTasks] = useState([]);
-
+  const handleLoginContinue = () => {
+  setShowLogin(false);
+  setIsLoading(true);
+};
   const toggleTask = (index) => {
     setCompletedTasks((previous) =>
       previous.includes(index)
@@ -79,7 +82,11 @@ const toggleMusic = async () => {
     );
   };
 
-  return (
+  if (showLogin) {
+  return <LoginPage onContinue={handleLoginContinue} />;
+}
+
+return (
     <main className="world-home">
 
        {isLoading && (
