@@ -184,8 +184,11 @@ return (
                 }`}
                 onClick={() => setWorldChoice('create')}
               >
-                <span className="world-choice-icon">✧</span>
-
+<img
+  className="world-choice-icon"
+  src="/assets/icons/create-world.png"
+  alt="Create a World"
+/>
                 <span className="world-choice-copy">
                   <strong>Create a World</strong>
                   <small>
@@ -194,7 +197,7 @@ return (
                   </small>
                 </span>
 
-                <span className="world-choice-arrow">→</span>
+                <span className="world-choice-arrow">➜</span>
               </button>
 
               <button
@@ -203,8 +206,11 @@ return (
                 }`}
                 onClick={() => setWorldChoice('join')}
               >
-                <span className="world-choice-icon">⌂</span>
-
+<img
+  className="world-choice-icon"
+  src="/assets/icons/join-world.png"
+  alt="Join a World"
+/>
                 <span className="world-choice-copy">
                   <strong>Join a World</strong>
                   <small>
@@ -213,7 +219,7 @@ return (
                   </small>
                 </span>
 
-                <span className="world-choice-arrow">→</span>
+                <span className="world-choice-arrow">➜</span>
               </button>
 
             </div>
