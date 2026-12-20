@@ -80,6 +80,10 @@ const toggleMusic = async () => {
   return (
     <main className="world-home">
 
+       {isLoading && (
+  <LoadingScreen onComplete={handleLoadingComplete} />
+)}
+      
        <audio
           ref={audioRef}
           src="/assets/audio/homepage-bgm.mp3"
