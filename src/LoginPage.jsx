@@ -6,11 +6,18 @@ export default function LoginPage({ onContinue }) {
   const [mode, setMode] = useState('login');
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
-
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const isLogin = mode === 'login';
 
   const handleSubmit = (event) => {
   event.preventDefault();
+
+  if (!isLogin && password !== confirmPassword) {
+    setMessage('Passwords do not match. Please try again.');
+    return;
+  }
+
   if (onContinue) {
     onContinue();
   }
