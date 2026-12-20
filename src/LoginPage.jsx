@@ -92,29 +92,6 @@ export default function LoginPage({ onContinue }) {
   </label>
 )}
 
-          {!isLogin && (
-  <label className="login-field">
-    <span>Confirm Password</span>
-    <div className="password-input-wrap">
-      <input
-        type={showPassword ? 'text' : 'password'}
-        placeholder="Confirm your password"
-        value={confirmPassword}
-        onChange={(event) => setConfirmPassword(event.target.value)}
-        required
-        minLength={8}
-      />
-      <button
-        type="button"
-        className="password-toggle"
-        onClick={() => setShowPassword(!showPassword)}
-      >
-        {showPassword ? 'Hide' : 'Show'}
-      </button>
-    </div>
-  </label>
-)}
-
           {isLogin && (
             <div className="login-options">
               <label className="remember-option">
