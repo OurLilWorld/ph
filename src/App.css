@@ -1320,3 +1320,130 @@ transform-origin: center bottom;
   height: 42px;
   object-fit: contain;
 }
+
+/* WORLD SETUP TERMS MODAL */
+
+.terms-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(38, 29, 48, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.terms-modal {
+  width: min(100%, 520px);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 20px 70px rgba(44, 31, 58, 0.2);
+  color: #382342;
+}
+
+.terms-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.terms-symbol {
+  display: block;
+  color: #c5a15e;
+  font-size: 32px;
+}
+
+.terms-eyebrow {
+  color: #a58b65;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.terms-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.terms-heading p:last-child {
+  color: #806f87;
+  font-size: 13px;
+}
+
+.terms-content {
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 5px 12px 5px 2px;
+}
+
+.terms-content h3 {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  color: #66516f;
+}
+
+.terms-content p {
+  margin: 0;
+  color: #786b7e;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.terms-agreement {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 22px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.terms-agreement input {
+  accent-color: #b99a68;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.terms-continue {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d9c5e9, #e8d6df);
+  color: #493653;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.terms-continue:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.terms-continue:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .terms-modal {
+    padding: 23px 20px;
+    border-radius: 24px;
+  }
+
+  .terms-heading h2 {
+    font-size: 22px;
+  }
+
+  .terms-content {
+    max-height: 38vh;
+  }
+}
