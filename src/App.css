@@ -1625,12 +1625,15 @@ transform-origin: center bottom;
   }
 
   .world-choice-icon {
-    flex-basis: 38px;
-    width: 38px;
-    height: 38px;
-    font-size: 25px;
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   }
-
   .world-choice-copy strong {
     font-size: 15px;
   }
