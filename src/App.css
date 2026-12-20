@@ -1355,8 +1355,13 @@ transform-origin: center bottom;
 
 .terms-symbol {
   display: block;
-  color: #c5a15e;
-  font-size: 32px;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .terms-eyebrow {
