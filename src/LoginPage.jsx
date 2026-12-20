@@ -101,9 +101,13 @@ export default function LoginPage({ onContinue }) {
               <button
                 type="button"
                 className="text-action"
-                onClick={() =>
-                  setMessage('Password recovery will be added later.')
-                }
+                onClick={() => {
+  setMode(isLogin ? 'register' : 'login');
+  setMessage('');
+  setPassword('');
+  setConfirmPassword('');
+  setShowPassword(false);
+}}
               >
                 Forgot password?
               </button>
