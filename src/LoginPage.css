@@ -20,7 +20,7 @@
 }
 
 .login-panel {
-  transform: translateY(25px);
+  transform: translateY(50px);
   width: min(100%, 420px);
   padding: 35px 34px 25px;
   background: rgba(255, 255, 255, 0.48);
