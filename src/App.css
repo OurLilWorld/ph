@@ -227,6 +227,34 @@ background-attachment: fixed;
   line-height: 1.5;
 }
 
+.sign-out-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  color: #806b78;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.sign-out-button:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+.sign-out-button span:first-child {
+  font-size: 17px;
+}
+
 /* MAIN AREA */
 
 .world-main {
