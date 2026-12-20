@@ -99,7 +99,11 @@ return (
         <div className="terms-overlay">
           <section className="terms-modal">
             <div className="terms-heading">
-              <span className="terms-symbol">✦</span>
+             <img
+  className="terms-symbol"
+  src="/assets/icons/floating-island.png"
+  alt="Our Little World floating island"
+/>
               <p className="terms-eyebrow">OUR LITTLE WORLD</p>
               <h2>Before Your Little World Begins</h2>
               <p>Please read how your shared world works.</p>
