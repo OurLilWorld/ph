@@ -19,22 +19,6 @@ export default function LoginPage({ onContinue }) {
   return (
     <main className="login-page">
       <section className="login-panel">
-        <div className="login-brand">
-          <span className="login-brand-symbol">✦</span>
-          <span>OUR LITTLE WORLD</span>
-        </div>
-
-        <div className="login-heading">
-          <span className="login-eyebrow">
-            YOUR LITTLE WORLD AWAITS
-          </span>
-          <h1>{isLogin ? 'Welcome Back!' : 'Begin Your Journey'}</h1>
-          <p>
-            {isLogin
-              ? 'Continue your journey in Our Little World.'
-              : 'Create your account and find your place in our world.'}
-          </p>
-        </div>
 
         <form className="login-form" onSubmit={handleSubmit}>
           {!isLogin && (
