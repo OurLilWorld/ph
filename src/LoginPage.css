@@ -11,7 +11,8 @@
   background-size: 100% 100%;
 background-position: center;
 background-repeat: no-repeat;
-background-attachmenckground-size:   background-color: #c9d9ee;
+background-attachment: fixed;
+background-color: #c9d9ee;
 }
 
 .login-panel {
