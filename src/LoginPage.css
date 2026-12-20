@@ -20,10 +20,11 @@
 }
 
 .login-panel {
+  transform: translateY(25px);
   width: min(100%, 420px);
   padding: 35px 34px 25px;
   background: rgba(255, 255, 255, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 2px solid rgba(255, 255, 255, 0.75);
   border-radius: 30px;
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
