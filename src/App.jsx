@@ -30,6 +30,7 @@ const [showLogin, setShowLogin] = useState(() => {
 });
   const handleLoadingComplete = () => {
   setIsLoading(false);
+  setShowTerms(true);
 };
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef(null);
