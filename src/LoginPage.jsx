@@ -29,14 +29,14 @@ export default function LoginPage({ onContinue }) {
 
         <form className="login-form" onSubmit={handleSubmit}>
           {!isLogin && (
-            <label className="login-field">
-              <span>Display Name</span>
-<input
-  type="text"
-  placeholder="Enter your display name"
-                required
-              />
-            </label>
+            <<label className="login-field">
+  <span>Email Address</span>
+  <input
+    type="email"
+    placeholder="Enter your email"
+    required
+  />
+</label>
           )}
 
           <label className="login-field">
