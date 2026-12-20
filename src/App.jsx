@@ -95,6 +95,53 @@ const toggleMusic = async () => {
 return (
     <main className="world-home">
 
+            {showTerms && (
+        <div className="terms-overlay">
+          <section className="terms-modal">
+            <div className="terms-heading">
+              <span className="terms-symbol">✦</span>
+              <p className="terms-eyebrow">OUR LITTLE WORLD</p>
+              <h2>Before Your Little World Begins</h2>
+              <p>Please read how your shared world works.</p>
+            </div>
+
+            <div className="terms-content">
+              <h3>1. Creating a World</h3>
+              <p>The creator becomes Caretaker 1 and receives an invitation code for the second caretaker.</p>
+
+              <h3>2. Joining a World</h3>
+              <p>The second caretaker joins using the invitation code. Each world supports two caretakers.</p>
+
+              <h3>3. Choosing an Egg</h3>
+              <p>Both caretakers must select the same egg. Neither caretaker can confirm the egg alone.</p>
+
+              <h3>4. The Hatching Journey</h3>
+              <p>After the egg is confirmed, both caretakers must complete three shared streak days to hatch it.</p>
+
+              <h3>5. Shared Responsibilities</h3>
+              <p>Both caretakers share the world's progress. Deleting a world requires approval from both caretakers.</p>
+            </div>
+
+            <label className="terms-agreement">
+              <input
+                type="checkbox"
+                checked={termsAccepted}
+                onChange={(e) => setTermsAccepted(e.target.checked)}
+              />
+              <span>I have read and agree to the World Setup Terms.</span>
+            </label>
+
+            <button
+              className="terms-continue"
+              disabled={!termsAccepted}
+              onClick={() => setShowTerms(false)}
+            >
+              Continue
+            </button>
+          </section>
+        </div>
+      )}
+      
        {isLoading && (
   <LoadingScreen onComplete={handleLoadingComplete} />
 )}
