@@ -1,6 +1,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import './App.css';
+import LoadingScreen from './LoadingScreen';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
@@ -20,6 +21,7 @@ const dailyTasks = [
 ];
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
