@@ -27,26 +27,27 @@ export default function LoginPage({ onContinue }) {
     <main className="login-page">
       <section className="login-panel">
 
-        <form className="login-form" onSubmit={handleSubmit}>
-          {!isLogin && (
-            <<label className="login-field">
-  <span>Email Address</span>
-  <input
-    type="email"
-    placeholder="Enter your email"
-    required
-  />
-</label>
-          )}
+         <form className="login-form" onSubmit={handleSubmit}>
+  {!isLogin && (
+    <label className="login-field">
+      <span>Display Name</span>
+      <input
+        type="text"
+        placeholder="Enter your display name"
+        required
+      />
+    </label>
+  )}
 
-          <label className="login-field">
-            <span>Email <labe</span>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              required
-            />
-          </lalabel
+  <label className="login-field">
+    <span>Email Address</span>
+    <input
+      type="email"
+      placeholder="Enter your email"
+      required
+    />
+  </label>
+        
           <label className="login-field">
             <span>Password</span>
             <div className="password-input-wrap">
