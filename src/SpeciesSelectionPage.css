@@ -383,7 +383,8 @@ background-repeat: no-repeat;
     font-size: 20px;
   }
 
-  .min-height gap: 11px;
+  .min-height {
+   gap: 11px;
   }
 
   .species-progress-line {
