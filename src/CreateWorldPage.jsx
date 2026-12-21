@@ -25,8 +25,16 @@ export default function CreateWorldPage({ onBack, onCreate }) {
 
   return (
     <main className="create-world-page">
+
       <section className="create-world-panel">
-        <p className="create-world-eyebrow">OUR LITTLE WORLD</p>
+
+  <img
+    className="create-world-portal"
+    src="/assets/icons/join-world-portal.png"
+    alt="Magical portal to Our Little World"
+  />
+
+  <p className="create-world-eyebrow">OUR LITTLE WORLD</p>
 
         <h1>Create your little world.</h1>
 
