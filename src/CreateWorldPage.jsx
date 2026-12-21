@@ -20,9 +20,11 @@ export default function CreateWorldPage({ onBack, onCreate }) {
 
     setError('');
 
-    if (onCreate) {
-      onCreate(trimmedName);
-    }
+    localStorage.setItem('olw-draft-world-name', trimmedName);
+
+if (onCreate) {
+  onCreate(trimmedName);
+}
   };
 
   return (
