@@ -1,0 +1,80 @@
+
+import { useState } from 'react';
+import './CreateWorldPage.css';
+
+export default function CreateWorldPage({ onBack, onCreate }) {
+  const [worldName, setWorldName] = useState('');
+  const [error, setError] = useState('');
+
+  const handleCreateWorld = (event) => {
+    event.preventDefault();
+
+    const trimmedName = worldName.trim();
+
+    if (!trimmedName) {
+      setError('Please enter a name for your world.');
+      return;
+    }
+
+    setError('');
+
+    if (onCreate) {
+      onCreate(trimmedName);
+    }
+  };
+
+  return (
+    <main className="create-world-page">
+      <section className="create-world-panel">
+        <p className="create-world-eyebrow">OUR LITTLE WORLD</p>
+
+        <h1>Create your little world.</h1>
+
+        <p className="create-world-description">
+          Every little world begins with a name.
+          What would you like to call yours?
+        </p>
+
+        <form onSubmit={handleCreateWorld}>
+          <label className="create-world-field">
+            <span>World Name</span>
+            <input
+              type="text"
+              value={worldName}
+              onChange={(event) => {
+                setWorldName(event.target.value);
+                setError('');
+              }}
+              placeholder="Give your world a name"
+              maxLength={40}
+              required
+            />
+          </label>
+
+          {error && (
+            <p className="create-world-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="create-world-submit"
+            disabled={!worldName.trim()}
+          >
+            Continue
+            <span>✦</span>
+          </button>
+
+          <button
+            type="button"
+            className="create-world-back"
+            onClick={onBack}
+          >
+            Back
+          </button>
+        </form>
+      </section>
+    </main>
+  );
+}
