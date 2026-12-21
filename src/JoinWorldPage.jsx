@@ -1,25 +1,34 @@
-
 import { useState } from 'react';
 import './CreateWorldPage.css';
 
 export default function JoinWorldPage({ onBack, onJoin }) {
   const [invitationCode, setInvitationCode] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
 
   const handleJoinWorld = (event) => {
     event.preventDefault();
 
-    const trimmedCode = invitationCode.trim();
+    const enteredCode = invitationCode.trim().toUpperCase();
 
-    if (!trimmedCode) {
+    if (!enteredCode) {
       setError('Please enter an invitation code.');
       return;
     }
 
+    const savedCode = localStorage.getItem('olw-demo-invitation-code');
+
+    if (!savedCode || enteredCode !== savedCode.toUpperCase()) {
+      setError('This invitation code is invalid. Please check and try again.');
+      setSuccess(false);
+      return;
+    }
+
     setError('');
+    setSuccess(true);
 
     if (onJoin) {
-      onJoin(trimmedCode);
+      onJoin(enteredCode);
     }
   };
 
@@ -50,6 +59,7 @@ export default function JoinWorldPage({ onBack, onJoin }) {
               onChange={(event) => {
                 setInvitationCode(event.target.value);
                 setError('');
+                setSuccess(false);
               }}
               placeholder="Enter your invitation code"
               maxLength={40}
@@ -61,6 +71,13 @@ export default function JoinWorldPage({ onBack, onJoin }) {
           {error && (
             <p className="create-world-error" role="alert">
               {error}
+            </p>
+          )}
+
+          {success && (
+            <p className="create-world-description" role="status">
+              Invitation code recognized on this device.
+              Account linking will be available once the backend is connected.
             </p>
           )}
 
