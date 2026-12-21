@@ -24,13 +24,13 @@ const dailyTasks = [
 
 function App() {
   const [isLoading, setIsLoading] = useState(false);
-  const [showTerms, setShowTerms] = useState(false);
+const [showTerms, setShowTerms] = useState(false);
 const [termsAccepted, setTermsAccepted] = useState(false);
-onClick={() => {
-  setWorldChoice('create');
-  setShowWorldSetup(false);
-  setActiveOnboardingPage('create');
-}}
+const [showWorldSetup, setShowWorldSetup] = useState(false);
+const [worldChoice, setWorldChoice] = useState('');
+const [activeOnboardingPage, setActiveOnboardingPage] = useState('');
+const [worldName, setWorldName] = useState('');
+
 const [showLogin, setShowLogin] = useState(() => {
   return localStorage.getItem('olw-demo-session') !== 'active';
 });
