@@ -6,6 +6,7 @@ import LoadingScreen from './LoadingScreen';
 import CreateWorldPage from './CreateWorldPage';
 import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
+import SpeciesSelectionPage from './SpeciesSelectionPage';
 
 import DemoExplorer from './DemoExplorer';
 
@@ -115,7 +116,12 @@ useEffect(() => {
   return <LoginPage onContinue={handleLoginContinue} />;
 }
 
-return (
+return ({window.location.pathname === '/species-preview' ? (
+  <SpeciesSelectionPage />
+) : (
+  <>
+      </>
+)}
     <main className="world-home">
 
             {showTerms && (
