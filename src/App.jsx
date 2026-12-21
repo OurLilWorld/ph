@@ -26,8 +26,11 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
 const [termsAccepted, setTermsAccepted] = useState(false);
-const [showWorldSetup, setShowWorldSetup] = useState(false);
-const [worldChoice, setWorldChoice] = useState('');
+onClick={() => {
+  setWorldChoice('create');
+  setShowWorldSetup(false);
+  setActiveOnboardingPage('create');
+}}
 const [showLogin, setShowLogin] = useState(() => {
   return localStorage.getItem('olw-demo-session') !== 'active';
 });
@@ -183,7 +186,11 @@ return (
                 className={`world-choice-card ${
                   worldChoice === 'create' ? 'selected' : ''
                 }`}
-                onClick={() => setWorldChoice('create')}
+                onClick={() => {
+  setWorldChoice('create');
+  setShowWorldSetup(false);
+  setActiveOnboardingPage('create');
+}}
               >
 <img
   className="world-choice-icon"
