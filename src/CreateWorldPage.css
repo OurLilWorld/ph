@@ -179,6 +179,11 @@
     font-size: 27px;
   }
 
+     .create-world-portal {
+    width: min(100%, 220px);
+    margin-top: -10px;
+     }
+  
   .create-world-description {
     font-size: 11px;
   }
