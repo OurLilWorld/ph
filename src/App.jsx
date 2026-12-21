@@ -5,6 +5,7 @@ import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
 import CreateWorldPage from './CreateWorldPage';
 import JoinWorldPage from './JoinWorldPage';
+import InvitationCodePage from './InvitationCodePage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
@@ -261,8 +262,9 @@ return (
             setShowWorldSetup(true);
           }}
           onCreate={(name) => {
-            setWorldName(name);
-          }}
+  setWorldName(name);
+  setActiveOnboardingPage('invite');
+}}
         />
       )}
 
