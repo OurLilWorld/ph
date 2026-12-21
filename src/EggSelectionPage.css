@@ -1,0 +1,671 @@
+
+/* =========================================
+   OUR LITTLE WORLD — EGG SELECTION
+   Dreamy Pastel Fantasy
+========================================= */
+
+.egg-selection-page {
+  --egg-gold: #d7b56f;
+  --egg-text: #493653;
+  --egg-muted: #806d88;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 14px 5vw;
+
+  overflow: hidden;
+  overscroll-behavior: none;
+  isolation: isolate;
+
+  color: var(--egg-text);
+
+  background-image: url('/assets/backgrounds/egg-selection-desktop.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'DM Sans', sans-serif;
+}
+
+.egg-selection-page *,
+.egg-selection-page *::before,
+.egg-selection-page *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.egg-header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  gap: 18px;
+}
+
+.egg-header h1 {
+  margin: 0;
+
+  color: #594363;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* PROGRESS */
+
+.egg-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(360px, 90%);
+  gap: 15px;
+}
+
+.egg-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(85, 67, 98, 0.58);
+}
+
+.egg-progress-step span {
+  display: grid;
+  place-items: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.28);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.egg-progress-step p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.egg-progress-step.active {
+  color: #76572e;
+}
+
+.egg-progress-step.active span,
+.egg-progress-step.completed span {
+  color: white;
+  background: var(--egg-gold);
+  border-color: var(--egg-gold);
+}
+
+.egg-progress-line {
+  width: 58px;
+  height: 1px;
+  background: rgba(115, 91, 122, 0.35);
+}
+
+.egg-progress-line.active {
+  background: var(--egg-gold);
+}
+
+/* MAIN CONTENT */
+
+.egg-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(850px, 100%);
+  min-height: 0;
+  margin: auto;
+  padding-top: 15px;
+}
+
+.egg-heading {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.egg-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+
+  color: #947c9c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.egg-heading h2 {
+  margin: 0;
+
+  color: #493653;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 600;
+}
+
+.egg-heading p {
+  margin: 7px 0 0;
+
+  color: var(--egg-muted);
+  font-size: 13px;
+}
+
+/* SHOWCASE */
+
+.egg-showcase {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: min(430px, 100%);
+  height: 245px;
+  flex-shrink: 0;
+}
+
+.egg-showcase-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: rgba(89, 67, 99, 0.65);
+}
+
+.egg-showcase-placeholder span {
+  font-size: 38px;
+  opacity: 0.65;
+}
+
+.egg-showcase-placeholder p {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* SUNBURST */
+
+.egg-sunburst {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 245px;
+  height: 245px;
+
+  isolation: isolate;
+  animation: egg-showcase-appear 500ms ease both;
+}
+
+.egg-rays {
+  position: absolute;
+  z-index: -2;
+
+  width: 245px;
+  height: 245px;
+
+  border-radius: 50%;
+
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--egg-color) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+
+  opacity: 0.48;
+  filter: blur(1px);
+
+  animation: egg-rays-rotate 45s linear infinite;
+}
+
+.egg-aura {
+  position: absolute;
+  z-index: -1;
+
+  width: 185px;
+  height: 185px;
+
+  border-radius: 50%;
+
+  background: var(--egg-glow);
+  filter: blur(35px);
+
+  animation: egg-aura-pulse 3s ease-in-out infinite;
+}
+
+.egg-showcase-image {
+  position: relative;
+  z-index: 1;
+
+  width: 175px;
+  height: 210px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 12px 18px var(--egg-glow));
+
+  user-select: none;
+  pointer-events: none;
+
+  animation: egg-float 3s ease-in-out infinite;
+}
+
+/* SPARKLES */
+
+.egg-sparkle {
+  position: absolute;
+  z-index: 2;
+
+  color: #fff9e9;
+  text-shadow: 0 0 12px var(--egg-color);
+
+  pointer-events: none;
+  animation: egg-sparkle 2s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 22%;
+  left: 8%;
+  font-size: 23px;
+}
+
+.sparkle-two {
+  top: 12%;
+  right: 12%;
+  font-size: 18px;
+  animation-delay: 0.6s;
+}
+
+.sparkle-three {
+  right: 5%;
+  bottom: 22%;
+  font-size: 22px;
+  animation-delay: 1s;
+}
+
+.sparkle-four {
+  bottom: 12%;
+  left: 15%;
+  font-size: 17px;
+  animation-delay: 1.4s;
+}
+
+/* EGG GRID */
+
+.egg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+
+  width: min(570px, 100%);
+}
+
+.egg-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 115px;
+  padding: 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(9px);
+
+  box-shadow: 0 7px 25px rgba(91, 69, 111, 0.09);
+
+  cursor: pointer;
+
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.egg-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.39);
+}
+
+.egg-card.selected {
+  border: 2px solid var(--egg-gold);
+  background: rgba(255, 250, 235, 0.48);
+
+  box-shadow:
+    0 0 0 3px rgba(215, 181, 111, 0.15),
+    0 10px 30px rgba(132, 99, 48, 0.15);
+}
+
+.egg-card img {
+  width: 68px;
+  height: 72px;
+
+  object-fit: contain;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.egg-name {
+  margin-top: 4px;
+
+  color: #594363;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CHECKMARK */
+
+.egg-check {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+
+  display: grid;
+  place-items: center;
+
+  width: 21px;
+  height: 21px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  color: transparent;
+  background: rgba(255, 255, 255, 0.35);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.egg-card.selected .egg-check {
+  color: white;
+  background: var(--egg-gold);
+  border-color: var(--egg-gold);
+}
+
+/* HELPER */
+
+.egg-helper {
+  margin: 13px 0 11px;
+
+  color: var(--egg-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* CONTINUE */
+
+.egg-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  min-width: 190px;
+  min-height: 46px;
+  padding: 0 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+
+  color: white;
+  background: linear-gradient(115deg, #c9a66b, #dfc18b);
+
+  box-shadow: 0 7px 20px rgba(145, 111, 57, 0.2);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.egg-continue:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.egg-continue:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* ANIMATIONS */
+
+@keyframes egg-showcase-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes egg-rays-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes egg-aura-pulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes egg-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes egg-sparkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+  .egg-selection-page {
+    padding: 18px 22px;
+  }
+
+  .egg-showcase {
+    height: 225px;
+  }
+
+  .egg-sunburst {
+    transform: scale(0.9);
+  }
+
+  .egg-grid {
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .egg-selection-page {
+    padding: 12px 14px;
+
+    background-image: url('/assets/backgrounds/egg-selection-mobile.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .egg-header {
+    gap: 15px;
+  }
+
+  .egg-header h1 {
+    font-size: 20px;
+  }
+
+  .egg-progress-line {
+    width: 38px;
+  }
+
+  .egg-content {
+    padding-top: 12px;
+  }
+
+  .egg-heading {
+    margin-bottom: 0;
+  }
+
+  .egg-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .egg-heading h2 {
+    font-size: 29px;
+  }
+
+  .egg-heading p {
+    font-size: 11px;
+  }
+
+  .egg-showcase {
+    height: 215px;
+  }
+
+  .egg-sunburst {
+    transform: scale(0.82);
+  }
+
+  .egg-grid {
+    gap: 9px;
+  }
+
+  .egg-card {
+    min-height: 100px;
+    padding: 7px 4px;
+    border-radius: 18px;
+  }
+
+  .egg-card img {
+    width: 59px;
+    height: 65px;
+  }
+
+  .egg-name {
+    font-size: 11px;
+  }
+
+  .egg-helper {
+    max-width: 280px;
+    margin-top: 12px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .egg-continue {
+    min-width: 175px;
+    min-height: 44px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .egg-selection-page {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .egg-showcase {
+    height: 190px;
+  }
+
+  .egg-sunburst {
+    transform: scale(0.72);
+  }
+
+  .egg-card {
+    min-height: 92px;
+  }
+
+  .egg-card img {
+    width: 52px;
+    height: 58px;
+  }
+
+  .egg-name {
+    font-size: 10px;
+  }
+}
+
+/* PREVENT PAGE SCROLLING */
+
+html:has(.egg-selection-page),
+body:has(.egg-selection-page),
+body:has(.egg-selection-page) #root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+}
