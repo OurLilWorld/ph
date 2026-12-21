@@ -253,6 +253,18 @@ return (
         />
       )}
 
+      {activeOnboardingPage === 'join' && (
+  <JoinWorldPage
+    onBack={() => {
+      setActiveOnboardingPage('');
+      setShowWorldSetup(true);
+    }}
+    onJoin={(code) => {
+      console.log('Invitation code entered:', code);
+    }}
+  />
+)}
+
        <audio
           ref={audioRef}
           src="/assets/audio/homepage-bgm.mp3"
