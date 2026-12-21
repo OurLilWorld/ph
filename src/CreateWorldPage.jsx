@@ -3,7 +3,9 @@ import { useState } from 'react';
 import './CreateWorldPage.css';
 
 export default function CreateWorldPage({ onBack, onCreate }) {
-  const [worldName, setWorldName] = useState('');
+  const [worldName, setWorldName] = useState(() => {
+  return localStorage.getItem('olw-draft-world-name') || '';
+});
   const [error, setError] = useState('');
 
   const handleCreateWorld = (event) => {
