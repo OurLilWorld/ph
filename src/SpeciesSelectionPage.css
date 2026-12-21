@@ -195,7 +195,7 @@ overflow: hidden;
   border-radius: 25px;
 
   background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(9px);
+  backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(9px);
 
   box-shadow: 0 7px 25px rgba(91, 69, 111, 0.09);
