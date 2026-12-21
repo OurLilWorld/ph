@@ -29,7 +29,9 @@ const [showTerms, setShowTerms] = useState(false);
 const [termsAccepted, setTermsAccepted] = useState(false);
 const [showWorldSetup, setShowWorldSetup] = useState(false);
 const [worldChoice, setWorldChoice] = useState('');
-const [activeOnboardingPage, setActiveOnboardingPage] = useState('');
+const [activeOnboardingPage, setActiveOnboardingPage] = useState(() => {
+  return localStorage.getItem('olw-active-onboarding-page') || '';
+});
 const [worldName, setWorldName] = useState('');
 
 const [showLogin, setShowLogin] = useState(() => {
@@ -76,6 +78,17 @@ const toggleMusic = async () => {
     setMusicPlaying(false);
   }
 };
+
+useEffect(() => {
+  if (activeOnboardingPage) {
+    localStorage.setItem(
+      'olw-active-onboarding-page',
+      activeOnboardingPage
+    );
+  } else {
+    localStorage.removeItem('olw-active-onboarding-page');
+  }
+}, [activeOnboardingPage]);
   
   const [activePage, setActivePage] = useState('Home');
   const [caretakersOpen, setCaretakersOpen] = useState(false);
@@ -330,6 +343,7 @@ return (
     className="sign-out-button"
             onClick={() => {
               localStorage.removeItem('olw-demo-session');
+              localStorage.removeItem('olw-active-onboarding-page');
               setShowLogin(true);
               setIsLoading(false);
               setMenuOpen(false);
