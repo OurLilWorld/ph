@@ -268,6 +268,19 @@ return (
         />
       )}
 
+{activeOnboardingPage === 'invite' && (
+  <InvitationCodePage
+    worldName={
+      worldName ||
+      localStorage.getItem('olw-draft-world-name') ||
+      ''
+    }
+    onBack={() => {
+      setActiveOnboardingPage('create');
+    }}
+  />
+)}
+      
       {activeOnboardingPage === 'join' && (
   <JoinWorldPage
     onBack={() => {
