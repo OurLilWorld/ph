@@ -1,0 +1,469 @@
+
+/* =========================================
+   OUR LITTLE WORLD — SPECIES SELECTION
+   Dreamy Pastel Fantasy
+========================================= */
+
+.species-selection-page {
+  --species-gold: #d7b56f;
+  --species-text: #493653;
+  --species-muted: #806d88;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px 5vw 38px;
+
+  overflow-x: hidden;
+
+  color: var(--species-text);
+
+  background-image: url('/assets/backgrounds/egg-selection-desktop.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  font-family: 'DM Sans', sans-serif;
+}
+
+.species-selection-page *,
+.species-selection-page *::before,
+.species-selection-page *::after {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.species-header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  gap: 18px;
+}
+
+.species-header h1 {
+  margin: 0;
+
+  color: #594363;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(19px, 2vw, 27px);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* PROGRESS TRACKER */
+
+.species-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(360px, 90%);
+  gap: 15px;
+}
+
+.species-progress-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: rgba(85, 67, 98, 0.58);
+}
+
+.species-progress-step span {
+  display: grid;
+  place-items: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.28);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.species-progress-step p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.species-progress-step.active {
+  color: #76572e;
+}
+
+.species-progress-step.active span {
+  color: #fff;
+  background: var(--species-gold);
+  border-color: var(--species-gold);
+}
+
+.species-progress-line {
+  width: 58px;
+  height: 1px;
+  background: rgba(115, 91, 122, 0.35);
+}
+
+/* MAIN CONTENT */
+
+.species-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: min(920px, 100%);
+  margin: auto;
+  padding: 35px 0 0;
+}
+
+.species-heading {
+  margin-bottom: 27px;
+  text-align: center;
+}
+
+.species-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #947c9c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.species-heading h2 {
+  margin: 0;
+
+  color: #493653;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 600;
+}
+
+.species-heading p {
+  margin: 9px 0 0;
+
+  color: var(--species-muted);
+  font-size: 14px;
+}
+
+/* SPECIES GRID */
+
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+
+  width: 100%;
+  max-width: 760px;
+}
+
+.species-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 178px;
+  padding: 15px 12px 13px;
+
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 25px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  box-shadow: 0 7px 25px rgba(91, 69, 111, 0.09);
+
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.species-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.39);
+  box-shadow: 0 11px 30px rgba(91, 69, 111, 0.15);
+}
+
+.species-card.selected {
+  border: 2px solid var(--species-gold);
+  background: rgba(255, 250, 235, 0.48);
+  box-shadow:
+    0 0 0 3px rgba(215, 181, 111, 0.15),
+    0 10px 30px rgba(132, 99, 48, 0.15);
+}
+
+.species-silhouette {
+  display: block;
+
+  width: 125px;
+  height: 112px;
+
+  object-fit: contain;
+
+  filter: brightness(0);
+  opacity: 0.75;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.species-name {
+  margin-top: 8px;
+
+  color: #594363;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* SELECTED CHECKMARK */
+
+.species-check {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+
+  display: grid;
+  place-items: center;
+
+  width: 24px;
+  height: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  color: transparent;
+  background: rgba(255, 255, 255, 0.35);
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.species-card.selected .species-check {
+  color: white;
+  background: var(--species-gold);
+  border-color: var(--species-gold);
+}
+
+/* HELPER TEXT */
+
+.species-helper {
+  margin: 22px 0 15px;
+
+  color: #806d88;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* CONTINUE BUTTON */
+
+.species-continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  min-width: 190px;
+  min-height: 49px;
+  padding: 0 28px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 30px;
+
+  color: white;
+  background: linear-gradient(115deg, #c9a66b, #dfc18b);
+
+  box-shadow: 0 7px 20px rgba(145, 111, 57, 0.2);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.species-continue:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(145, 111, 57, 0.28);
+}
+
+.species-continue:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+  .species-selection-page {
+    padding: 22px 22px 32px;
+  }
+
+  .species-content {
+    padding-top: 30px;
+  }
+
+  .species-grid {
+    gap: 12px;
+  }
+
+  .species-card {
+    min-height: 155px;
+    border-radius: 21px;
+  }
+
+  .species-silhouette {
+    width: 105px;
+    height: 95px;
+  }
+
+  .species-name {
+    font-size: 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .species-selection-page {
+    min-height: 100svh;
+    padding: 20px 17px 28px;
+
+    background-image: url('/assets/backgrounds/egg-selection-mobile.webp');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: scroll;
+  }
+
+  .species-header {
+    gap: 15px;
+  }
+
+  .species-header h1 {
+    font-size: 20px;
+  }
+
+  .species-progress {
+    gap: 11px;
+  }
+
+  .species-progress-line {
+    width: 38px;
+  }
+
+  .species-content {
+    padding-top: 32px;
+  }
+
+  .species-heading {
+    margin-bottom: 23px;
+  }
+
+  .species-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .species-heading h2 {
+    font-size: 29px;
+  }
+
+  .species-heading p {
+    font-size: 12px;
+  }
+
+  .species-grid {
+    gap: 10px;
+  }
+
+  .species-card {
+    min-height: 132px;
+    padding: 10px 5px;
+    border-radius: 18px;
+  }
+
+  .species-silhouette {
+    width: 82px;
+    height: 83px;
+  }
+
+  .species-name {
+    margin-top: 5px;
+    font-size: 12px;
+  }
+
+  .species-check {
+    top: 7px;
+    right: 7px;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .species-helper {
+    max-width: 280px;
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .species-continue {
+    min-width: 175px;
+    min-height: 46px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .species-selection-page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .species-grid {
+    gap: 8px;
+  }
+
+  .species-card {
+    min-height: 120px;
+  }
+
+  .species-silhouette {
+    width: 72px;
+    height: 75px;
+  }
+
+  .species-name {
+    font-size: 11px;
+  }
+}
