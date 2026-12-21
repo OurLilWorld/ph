@@ -7,6 +7,7 @@ import CreateWorldPage from './CreateWorldPage';
 import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
 import SpeciesSelectionPage from './SpeciesSelectionPage';
+import EggSelectionPage from './EggSelectionPage';
 
 import DemoExplorer from './DemoExplorer';
 
@@ -37,7 +38,8 @@ const [activeOnboardingPage, setActiveOnboardingPage] = useState(() => {
   return localStorage.getItem('olw-active-onboarding-page') || '';
 });
 const [worldName, setWorldName] = useState('');
-
+const [selectedSpecies, setSelectedSpecies] = useState('');
+const [selectedEgg, setSelectedEgg] = useState('');
 const [showLogin, setShowLogin] = useState(() => {
   return localStorage.getItem('olw-demo-session') !== 'active';
 });
@@ -113,8 +115,24 @@ useEffect(() => {
   };
 
   if (window.location.pathname === '/species-preview') {
-  return <SpeciesSelectionPage />;
-}
+  if (!selectedSpecies) {
+    return (
+      <SpeciesSelectionPage
+        onContinue={(species) => setSelectedSpecies(species)}
+      />
+    );
+  }
+
+  return (
+    <EggSelectionPage
+      onContinue={(egg) => {
+        setSelectedEgg(egg);
+        console.log('Selected species:', selectedSpecies);
+        console.log('Selected egg:', egg);
+      }}
+    />
+  );
+  }
 
 if (showLogin) {
   return <LoginPage onContinue={handleLoginContinue} />;
