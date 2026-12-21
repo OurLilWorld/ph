@@ -7,6 +7,8 @@ import CreateWorldPage from './CreateWorldPage';
 import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
 
+import DemoExplorer from './DemoExplorer';
+
 const navigation = [
   { label: 'Home', icon: 'home.png' },
   { label: 'Chat', icon: 'chat.png' },
