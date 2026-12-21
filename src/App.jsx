@@ -234,8 +234,20 @@ return (
 
           </section>
         </div>
+            )}
+
+      {activeOnboardingPage === 'create' && (
+        <CreateWorldPage
+          onBack={() => {
+            setActiveOnboardingPage('');
+            setShowWorldSetup(true);
+          }}
+          onCreate={(name) => {
+            setWorldName(name);
+          }}
+        />
       )}
-      
+
        <audio
           ref={audioRef}
           src="/assets/audio/homepage-bgm.mp3"
