@@ -112,16 +112,15 @@ useEffect(() => {
     );
   };
 
-  if (showLogin) {
+  if (window.location.pathname === '/species-preview') {
+  return <SpeciesSelectionPage />;
+}
+
+if (showLogin) {
   return <LoginPage onContinue={handleLoginContinue} />;
 }
 
-return ({window.location.pathname === '/species-preview' ? (
-  <SpeciesSelectionPage />
-) : (
-  <>
-      </>
-)}
+return (
     <main className="world-home">
 
             {showTerms && (
