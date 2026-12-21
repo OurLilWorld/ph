@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import './App.css';
 import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
+import CreateWorldPage from './CreateWorldPage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
