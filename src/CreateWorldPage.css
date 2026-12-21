@@ -193,3 +193,12 @@
     font-size: 24px;
   }
 }
+
+.create-world-portal {
+  display: block;
+  width: min(100%, 270px);
+  height: auto;
+  object-fit: contain;
+  margin: -15px auto 12px;
+  filter: drop-shadow(0 8px 18px rgba(126, 102, 164, 0.18));
+}
