@@ -22,7 +22,7 @@
 }
 
 .create-world-panel {
-  transform: translateY(50px);
+  transform: translateY(90px);
   width: min(100%, 420px);
   padding: 38px 34px 30px;
 
