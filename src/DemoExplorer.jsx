@@ -1,5 +1,4 @@
 
-import './DemoExplorer.css';
 
 export default function DemoExplorer({ onExplore }) {
   return (
