@@ -30,7 +30,7 @@ export default function CreateWorldPage({ onBack, onCreate }) {
 
   <img
     className="create-world-portal"
-    src="/assets/icons/join-world-portal.png"
+    src="/assets/icons/create-world-portal.png"
     alt="Magical portal to Our Little World"
   />
 
