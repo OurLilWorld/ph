@@ -213,7 +213,11 @@ return (
                 className={`world-choice-card ${
                   worldChoice === 'join' ? 'selected' : ''
                 }`}
-                onClick={() => setWorldChoice('join')}
+                onClick={() => {
+  setWorldChoice('join');
+  setShowWorldSetup(false);
+  setActiveOnboardingPage('join');
+}}
               >
 <img
   className="world-choice-icon"
