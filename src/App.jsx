@@ -4,6 +4,7 @@ import './App.css';
 import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
 import CreateWorldPage from './CreateWorldPage';
+import JoinWorldPage from './JoinWorldPage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
