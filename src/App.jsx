@@ -249,7 +249,16 @@ return (
                 </span>
 
                 <span className="world-choice-arrow">➜</span>
-              </button>
+                            </button>
+
+              <DemoExplorer
+                onExplore={() => {
+                  setShowWorldSetup(false);
+                  setActiveOnboardingPage('');
+                  setActivePage('Home');
+                  setWorldChoice('');
+                }}
+              />
 
             </div>
 
