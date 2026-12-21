@@ -54,9 +54,10 @@ if (onCreate) {
               type="text"
               value={worldName}
               onChange={(event) => {
-                setWorldName(event.target.value);
-                setError('');
-              }}
+  setWorldName(event.target.value);
+  localStorage.setItem('olw-draft-world-name', event.target.value);
+  setError('');
+}}
               placeholder="Give your world a name"
               maxLength={40}
               required
