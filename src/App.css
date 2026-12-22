@@ -664,34 +664,29 @@ transform-origin: center bottom;
 }
 
   .egg-progress {
-    width: 100%;
-    max-width: 390px;
-    padding: 16px;
-    margin-top: 12px;
-  }
+  display: block;
+  width: min(100%, 390px);
+  margin-top: 14px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 21px;
+  box-shadow: 0 5px 20px rgba(80, 55, 100, 0.08);
+}
 
-  .progress-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    font-size: 11px;
-    line-height: 1.5;
-  }
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #806d8b;
+  font-size: 10px;
+}
 
-  .progress-heading strong {
-    font-size: 11px;
-  }
-
-  .progress-track {
-    margin: 10px 0;
-  }
-
-  .egg-progress p {
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: break-word;
-  }
+.progress-heading strong {
+  color: #a17da7;
+  font-size: 10px;
+}
 
 .progress-track {
   height: 8px;
@@ -1148,18 +1143,47 @@ transform-origin: center bottom;
     font-size: 15px;
   }
 
-  .egg-progress {
-    padding: 14px;
+    .egg-progress {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 390px;
+    padding: 16px;
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 21px;
+    box-shadow: 0 5px 20px rgba(80, 55, 100, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .progress-heading {
-    font-size: 9px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 10px;
   }
 
   .progress-heading strong {
-    font-size: 9px;
+    font-size: 10px;
   }
 
+  .progress-track {
+    display: block;
+    width: 100%;
+    height: 8px;
+    margin: 12px 0 8px;
+  }
+
+  .egg-progress p {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
   .pet-world-footer p {
     font-size: 11px;
   }
