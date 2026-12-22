@@ -290,17 +290,19 @@ return (
             )}
 
       {activeOnboardingPage === 'create' && (
-        <CreateWorldPage
-          onBack={() => {
-            setActiveOnboardingPage('');
-            setShowWorldSetup(true);
-          }}
-          onCreate={(name) => {
-  setWorldName(name);
-  setActiveOnboardingPage('invite');
-}}
-        />
-      )}
+  <CreateWorldPage
+    onBack={() => {
+      setActiveOnboardingPage('');
+      setShowWorldSetup(true);
+    }}
+    onCreate={(name) => {
+      setWorldName(name);
+      setSelectedSpecies('');
+      setSelectedEgg('');
+      setActiveOnboardingPage('species');
+    }}
+  />
+)}
 
 {activeOnboardingPage === 'invite' && (
   <InvitationCodePage
@@ -311,6 +313,33 @@ return (
     }
     onBack={() => {
       setActiveOnboardingPage('create');
+    }}
+  />
+)}
+      {activeOnboardingPage === 'species' && (
+  <SpeciesSelectionPage
+    onContinue={(species) => {
+      setSelectedSpecies(species);
+      setActiveOnboardingPage('egg');
+    }}
+  />
+)}
+      {activeOnboardingPage === 'egg' && (
+  <EggSelectionPage
+    onContinue={(egg) => {
+      setSelectedEgg(egg);
+
+      localStorage.setItem(
+        'olw-demo-selected-species',
+        selectedSpecies
+      );
+
+      localStorage.setItem(
+        'olw-demo-selected-egg',
+        egg
+      );
+
+      setActiveOnboardingPage('invite');
     }}
   />
 )}
