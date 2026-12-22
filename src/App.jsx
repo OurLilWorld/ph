@@ -328,6 +328,22 @@ return (
     }}
   />
 )}
+
+      {activeOnboardingPage === 'species' && (
+  <SpeciesSelectionPage
+    onContinue={(species) => {
+      setSelectedSpecies(species);
+
+      localStorage.setItem(
+        'olw-demo-selected-species',
+        species
+      );
+
+      setActiveOnboardingPage('egg');
+    }}
+  />
+)}
+      
       {activeOnboardingPage === 'egg' && (
   <EggSelectionPage
     onContinue={(egg) => {
@@ -343,7 +359,7 @@ return (
         egg
       );
 
-      setActiveOnboardingPage('invite');
+      setActiveOnboardingPage('hatching');
     }}
   />
 )}
