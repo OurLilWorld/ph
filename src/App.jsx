@@ -142,6 +142,75 @@ if (showLogin) {
   return <LoginPage onContinue={handleLoginContinue} />;
 }
 
+if (activeOnboardingPage === 'create') {
+  return (
+    <CreateWorldPage
+      onBack={() => {
+        setActiveOnboardingPage('');
+        setShowWorldSetup(true);
+      }}
+      onCreate={(name) => {
+        setWorldName(name);
+        setSelectedSpecies('');
+        setSelectedEgg('');
+        localStorage.removeItem('olw-demo-selected-species');
+        localStorage.removeItem('olw-demo-selected-egg');
+        setActiveOnboardingPage('invite');
+      }}
+    />
+  );
+}
+
+if (activeOnboardingPage === 'invite') {
+  return (
+    <InvitationCodePage
+      worldName={worldName || localStorage.getItem('olw-draft-world-name') || ''}
+      onBack={() => setActiveOnboardingPage('create')}
+      onContinue={() => setActiveOnboardingPage('species')}
+    />
+  );
+}
+
+if (activeOnboardingPage === 'species') {
+  return (
+    <SpeciesSelectionPage
+      onContinue={(species) => {
+        setSelectedSpecies(species);
+        localStorage.setItem('olw-demo-selected-species', species);
+        setActiveOnboardingPage('egg');
+      }}
+    />
+  );
+}
+
+if (activeOnboardingPage === 'egg') {
+  return (
+    <EggSelectionPage
+      onContinue={(egg) => {
+        setSelectedEgg(egg);
+        localStorage.setItem('olw-demo-selected-egg', egg);
+        setActiveOnboardingPage('hatching');
+      }}
+    />
+  );
+}
+
+if (activeOnboardingPage === 'join') {
+  return (
+    <JoinWorldPage
+      onBack={() => {
+        setActiveOnboardingPage('');
+        setShowWorldSetup(true);
+      }}
+      onJoin={(code) => console.log('Invitation code entered:', code)}
+    />
+  );
+}
+
+if (activeOnboardingPage === 'hatching') {
+  return <div>Hatching Journey — coming next.</div>;
+}
+
 return (
     <main className="world-home">
 
