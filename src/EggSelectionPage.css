@@ -68,6 +68,23 @@
 
 /* PROGRESS */
 
+.egg-selection-progress {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: min(360px, 90%);
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .egg-progress {
   display: flex;
   align-items: center;
