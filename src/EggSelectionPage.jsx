@@ -40,7 +40,7 @@ export default function EggSelectionPage({ onContinue }) {
       <header className="egg-header">
         <h1>Our Little World</h1>
 
-        <div className="egg-progress">
+        <div className="egg-selection-progress">
           <div className="egg-progress-step completed">
             <span>01</span>
             <p>Species</p>
