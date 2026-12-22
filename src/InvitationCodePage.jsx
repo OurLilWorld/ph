@@ -55,26 +55,35 @@ export default function InvitationCodePage({ worldName, onBack }) {
         </div>
 
         <button
-          type="button"
-          className="create-world-submit"
-          onClick={handleCopy}
-        >
-          {copied ? 'Copied!' : 'Copy Invitation Code'}
-          <span>✦</span>
-        </button>
+  type="button"
+  className="create-world-submit"
+  onClick={handleCopy}
+>
+  {copied ? 'Copied!' : 'Copy Invitation Code'}
+  <span>✦</span>
+</button>
 
-        <p className="create-world-description">
-          Your second caretaker can use this code
-          on the Join a World page.
-        </p>
+<p className="create-world-description">
+  Your second caretaker can use this code
+  on the Join a World page.
+</p>
 
-        <button
-          type="button"
-          className="create-world-back"
-          onClick={onBack}
-        >
-          Back to World Name
-        </button>
+<button
+  type="button"
+  className="create-world-submit"
+  onClick={onContinue}
+>
+  Continue to Species Selection
+  <span>✦</span>
+</button>
+
+<button
+  type="button"
+  className="create-world-back"
+  onClick={onBack}
+>
+  Back to World Name
+</button>
 
         <p className="create-world-description">
           Demo invitation code — real invitations
