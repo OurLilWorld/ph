@@ -498,3 +498,15 @@ body:has(.species-selection-page) #root {
   overflow: hidden !important;
   overscroll-behavior: none;
 }
+
+.species-selection-page {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
