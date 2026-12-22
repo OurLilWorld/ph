@@ -8,6 +8,11 @@ import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
 import SpeciesSelectionPage from './SpeciesSelectionPage';
 import EggSelectionPage from './EggSelectionPage';
+export default function InvitationCodePage({
+  worldName,
+  onBack,
+  onContinue,
+}) {
 
 import DemoExplorer from './DemoExplorer';
 
@@ -302,17 +307,18 @@ return (
     }}
     onCreate={(name) => {
       setWorldName(name);
-setSelectedSpecies('');
-setSelectedEgg('');
+      setSelectedSpecies('');
+      setSelectedEgg('');
 
-localStorage.removeItem('olw-demo-selected-species');
-localStorage.removeItem('olw-demo-selected-egg');
+      localStorage.removeItem('olw-demo-selected-species');
+      localStorage.removeItem('olw-demo-selected-egg');
 
-setActiveOnboardingPage('species');
+      setActiveOnboardingPage('invite');
     }}
   />
 )}
 
+      
 {activeOnboardingPage === 'invite' && (
   <InvitationCodePage
     worldName={
@@ -323,19 +329,8 @@ setActiveOnboardingPage('species');
     onBack={() => {
       setActiveOnboardingPage('create');
     }}
-  />
-)}
-      {activeOnboardingPage === 'species' && (
-  <SpeciesSelectionPage
-    onContinue={(species) => {
-      setSelectedSpecies(species);
-
-      localStorage.setItem(
-        'olw-demo-selected-species',
-        species
-      );
-
-      setActiveOnboardingPage('egg');
+    onContinue={() => {
+      setActiveOnboardingPage('species');
     }}
   />
 )}
