@@ -8,12 +8,6 @@ import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
 import SpeciesSelectionPage from './SpeciesSelectionPage';
 import EggSelectionPage from './EggSelectionPage';
-export default function InvitationCodePage({
-  worldName,
-  onBack,
-  onContinue,
-}) {
-
 import DemoExplorer from './DemoExplorer';
 
 const navigation = [
