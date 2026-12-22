@@ -38,8 +38,13 @@ const [activeOnboardingPage, setActiveOnboardingPage] = useState(() => {
   return localStorage.getItem('olw-active-onboarding-page') || '';
 });
 const [worldName, setWorldName] = useState('');
-const [selectedSpecies, setSelectedSpecies] = useState('');
-const [selectedEgg, setSelectedEgg] = useState('');
+const [selectedSpecies, setSelectedSpecies] = useState(() => {
+  return localStorage.getItem('olw-demo-selected-species') || '';
+});
+
+const [selectedEgg, setSelectedEgg] = useState(() => {
+  return localStorage.getItem('olw-demo-selected-egg') || '';
+});
 const [showLogin, setShowLogin] = useState(() => {
   return localStorage.getItem('olw-demo-session') !== 'active';
 });
@@ -162,9 +167,9 @@ return (
               <h3>2. Joining a World</h3>
               <p>The second caretaker joins using the invitation code. Each world supports two caretakers.</p>
 
-              <h3>3. Choosing an Egg</h3>
-              <p>Both caretakers must select the same egg. Neither caretaker can confirm the egg alone.</p>
-
+              <h3>3. Choosing a Species and Egg</h3>
+              <p>Either caretaker can independently choose and finalize the world's species and egg. The other caretaker does not need to approve the selection.</p>
+              
               <h3>4. The Hatching Journey</h3>
               <p>After the egg is confirmed, both caretakers must complete three shared streak days to hatch it.</p>
 
@@ -297,9 +302,13 @@ return (
     }}
     onCreate={(name) => {
       setWorldName(name);
-      setSelectedSpecies('');
-      setSelectedEgg('');
-      setActiveOnboardingPage('species');
+setSelectedSpecies('');
+setSelectedEgg('');
+
+localStorage.removeItem('olw-demo-selected-species');
+localStorage.removeItem('olw-demo-selected-egg');
+
+setActiveOnboardingPage('species');
     }}
   />
 )}
@@ -320,6 +329,12 @@ return (
   <SpeciesSelectionPage
     onContinue={(species) => {
       setSelectedSpecies(species);
+
+      localStorage.setItem(
+        'olw-demo-selected-species',
+        species
+      );
+
       setActiveOnboardingPage('egg');
     }}
   />
