@@ -2,8 +2,12 @@
 import { useState } from 'react';
 import './CreateWorldPage.css';
 
-export default function InvitationCodePage({ worldName, onBack }) {
-  const [copied, setCopied] = useState(false);
+export default function InvitationCodePage({
+  worldName,
+  onBack,
+  onContinue,
+}) {
+const [copied, setCopied] = useState(false);
 
   const [invitationCode] = useState(() => {
     const savedCode = localStorage.getItem('olw-demo-invitation-code');
