@@ -663,7 +663,6 @@ transform-origin: center bottom;
   text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
 }
 
-.egg-progress {
   .egg-progress {
     width: 100%;
     max-width: 390px;
