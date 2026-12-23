@@ -96,8 +96,8 @@ export default function HatchingJourneyPage({
       </section>
 
       <button className="hatching-begin">
-        Begin Day 1 <span>→</span>
-      </button>
+  Start Our Journey <span>→</span>
+</button>
 
       <section className="hatching-quick-links">
         <button onClick={() => onNavigate('Chat')}>
