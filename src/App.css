@@ -1682,3 +1682,24 @@ transform-origin: center bottom;
   }
 }
 
+/* Hatching Journey uses the Egg Selection background */
+.world-home:has(.hatching-journey-page) {
+  background-image: url('/assets/backgrounds/egg-selection-desktop.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 760px) {
+  .world-home:has(.hatching-journey-page) {
+    background-image: url('/assets/backgrounds/egg-selection-mobile.webp');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hatching-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
