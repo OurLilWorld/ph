@@ -208,7 +208,7 @@ if (activeOnboardingPage === 'join') {
   );
 }
 
-}
+
 
 return (
     <main className="world-home">
