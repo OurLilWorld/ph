@@ -1,0 +1,121 @@
+
+import './HatchingJourneyPage.css';
+
+const activities = [
+  {
+    icon: 'calendar',
+    title: 'Daily Check-in',
+    detail: 'Both caretakers check in',
+  },
+  {
+    icon: 'wish',
+    title: 'Choose a Wish',
+    detail: "Answer today's question together",
+  },
+  {
+    icon: 'chat',
+    title: 'Chat Together',
+    detail: 'Send at least 2 messages each',
+  },
+];
+
+const eggImages = {
+  Sweetheart: 'sweetheart-egg.webp',
+  Dreamy: 'dreamy-egg.webp',
+  'Royal Blossom': 'royal-blossom-egg.webp',
+};
+
+export default function HatchingJourneyPage({
+  selectedEgg,
+  onNavigate,
+}) {
+  const eggImage =
+    eggImages[selectedEgg] || eggImages['Royal Blossom'];
+
+  return (
+    <main className="hatching-journey-page">
+
+      <div className="hatching-progress">
+        {['World', 'Invite', 'Species', 'Egg', 'Hatching'].map(
+          (step, index) => (
+            <div
+              key={step}
+              className={`hatching-step ${
+                index === 4 ? 'current' : 'complete'
+              }`}
+            >
+              <span>{index === 4 ? '★' : '✓'}</span>
+              <strong>{step}</strong>
+            </div>
+          )
+        )}
+      </div>
+
+      <section className="hatching-hero">
+        <h2>Your little adventure begins ✨</h2>
+        <p>
+          Three days together until your egg is ready to hatch.
+        </p>
+
+        <div className="hatching-egg">
+          <div className="hatching-rays" />
+          <img
+            src={`/assets/egg/${eggImage}`}
+            alt="Your selected egg"
+          />
+        </div>
+      </section>
+
+      <section className="hatching-activities">
+        <header className="hatching-activities-header">
+          <h3>✦ Today's shared activities</h3>
+          <span>0 of 3 completed</span>
+        </header>
+
+        <div className="hatching-activity-list">
+          {activities.map((activity) => (
+            <button
+              className="hatching-activity"
+              key={activity.title}
+              type="button"
+            >
+              <span className="hatching-activity-icon">
+                {activity.icon === 'calendar' ? '▦' :
+                 activity.icon === 'wish' ? '☆' : '▤'}
+              </span>
+
+              <span className="hatching-activity-copy">
+                <strong>{activity.title}</strong>
+                <small>{activity.detail}</small>
+              </span>
+
+              <span className="hatching-arrow">›</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <button className="hatching-begin">
+        Begin Day 1 <span>→</span>
+      </button>
+
+      <section className="hatching-quick-links">
+        <button onClick={() => onNavigate('Chat')}>
+          <img src="/assets/icons/chat.png" alt="" />
+          <strong>Chat</strong>
+        </button>
+
+        <button onClick={() => onNavigate('Play')}>
+          <img src="/assets/icons/play.png" alt="" />
+          <strong>Play</strong>
+        </button>
+
+        <button onClick={() => onNavigate('Memories')}>
+          <img src="/assets/icons/memories.png" alt="" />
+          <strong>Memories</strong>
+        </button>
+      </section>
+
+    </main>
+  );
+}
