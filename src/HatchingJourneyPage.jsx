@@ -28,6 +28,7 @@ const eggImages = {
 export default function HatchingJourneyPage({
   selectedEgg,
   onNavigate,
+  onOpenCheckIn,
 }) {
   const eggImage =
     eggImages[selectedEgg] || eggImages['Royal Blossom'];
