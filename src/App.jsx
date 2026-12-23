@@ -627,7 +627,7 @@ return (
       />
     )
   ) : (
-          
+          <>
           <section className="world-stats">
             <article className="stat-card glass">
               <img
