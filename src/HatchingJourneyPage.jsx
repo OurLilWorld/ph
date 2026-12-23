@@ -96,7 +96,7 @@ export default function HatchingJourneyPage({
       </section>
 
       <button className="hatching-begin">
-  Start Our Journey <span>→</span>
+  Start Our Journey <span>➜</span>
 </button>
 
       <section className="hatching-quick-links">
