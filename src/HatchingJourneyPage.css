@@ -1,0 +1,338 @@
+
+.hatching-journey-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 30px;
+  color: #56366b;
+}
+
+.hatching-progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin: 0 auto 22px;
+  padding: 12px 20px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50px;
+  background: rgba(255,255,255,.45);
+  backdrop-filter: blur(10px);
+}
+
+.hatching-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.hatching-step span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: white;
+  background: #d4ad58;
+}
+
+.hatching-step.current span {
+  background: #d9a63d;
+  width: 34px;
+  height: 34px;
+}
+
+.hatching-hero {
+  text-align: center;
+  padding: 24px 15px 8px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 30px 30px 0 0;
+  background: rgba(255,255,255,.28);
+  backdrop-filter: blur(5px);
+}
+
+.hatching-hero h2 {
+  margin: 0;
+  color: #58366e;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 4vw, 43px);
+}
+
+.hatching-hero p {
+  margin: 10px auto;
+  max-width: 500px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.hatching-egg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.hatching-egg img {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  max-height: 260px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(160,120,70,.25));
+}
+
+.hatching-rays {
+  position: absolute;
+  width: 300px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    rgba(255,222,148,.5) 0deg 5deg,
+    transparent 5deg 16deg
+  );
+  mask-image: radial-gradient(circle, black 0 20%, transparent 70%);
+  animation: hatching-ray-spin 50s linear infinite;
+}
+
+@keyframes hatching-ray-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hatching-activities {
+  padding: 18px 22px 10px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 25px;
+  background: rgba(255,255,255,.62);
+  backdrop-filter: blur(12px);
+}
+
+.hatching-activities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255,255,255,.9);
+}
+
+.hatching-activities-header h3 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.hatching-activities-header span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hatching-activity {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 67px;
+  gap: 14px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.9);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hatching-activity:last-child {
+  border-bottom: 0;
+}
+
+.hatching-activity-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: rgba(255,255,255,.5);
+  font-size: 26px;
+}
+
+.hatching-activity-copy {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.hatching-activity-copy strong {
+  font-size: 15px;
+}
+
+.hatching-activity-copy small {
+  font-size: 12px;
+  color: #765e82;
+}
+
+.hatching-arrow {
+  font-size: 29px;
+  color: #9a78a4;
+}
+
+.hatching-begin {
+  display: block;
+  width: min(390px, 90%);
+  min-height: 62px;
+  margin: 20px auto;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 50px;
+  background: linear-gradient(110deg, #dfb34f, #c99535);
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hatching-begin span {
+  margin-left: 12px;
+}
+
+.hatching-quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hatching-quick-links button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 115px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 23px;
+  background: rgba(255,255,255,.5);
+  backdrop-filter: blur(8px);
+  color: #593b68;
+  cursor: pointer;
+}
+
+.hatching-quick-links img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .hatching-journey-page {
+    padding-bottom: 22px;
+  }
+
+  .hatching-progress {
+    width: 100%;
+    gap: 7px;
+    padding: 9px 8px;
+    margin-bottom: 14px;
+  }
+
+  .hatching-step {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .hatching-step span {
+    width: 23px;
+    height: 23px;
+    font-size: 11px;
+  }
+
+  .hatching-step.current span {
+    width: 27px;
+    height: 27px;
+  }
+
+  .hatching-hero {
+    padding: 19px 12px 5px;
+  }
+
+  .hatching-hero h2 {
+    font-size: clamp(25px, 7vw, 34px);
+    line-height: 1.15;
+  }
+
+  .hatching-hero p {
+    font-size: 13px;
+  }
+
+  .hatching-egg {
+    min-height: 220px;
+  }
+
+  .hatching-egg img {
+    width: min(190px, 55vw);
+    max-height: 210px;
+  }
+
+  .hatching-rays {
+    width: 245px;
+  }
+
+  .hatching-activities {
+    padding: 14px 13px 8px;
+  }
+
+  .hatching-activities-header h3 {
+    font-size: 15px;
+  }
+
+  .hatching-activities-header span {
+    font-size: 10px;
+  }
+
+  .hatching-activity {
+    min-height: 61px;
+    gap: 10px;
+  }
+
+  .hatching-activity-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .hatching-activity-copy strong {
+    font-size: 13px;
+  }
+
+  .hatching-activity-copy small {
+    font-size: 10px;
+  }
+
+  .hatching-begin {
+    min-height: 56px;
+    margin: 16px auto;
+    font-size: 16px;
+  }
+
+  .hatching-quick-links {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .hatching-quick-links button {
+    min-height: 88px;
+    border-radius: 19px;
+    font-size: 12px;
+  }
+
+  .hatching-quick-links img {
+    width: 33px;
+    height: 33px;
+  }
+}
