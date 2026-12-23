@@ -79,6 +79,11 @@ export default function HatchingJourneyPage({
               className="hatching-activity"
               key={activity.title}
               type="button"
+onClick={
+  activity.title === 'Daily Check-in'
+    ? onOpenCheckIn
+    : undefined
+}
             >
               <span className="hatching-activity-icon">
                 {activity.icon === 'calendar' ? '▦' :
