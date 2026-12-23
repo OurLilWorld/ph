@@ -8,6 +8,7 @@ import JoinWorldPage from './JoinWorldPage';
 import InvitationCodePage from './InvitationCodePage';
 import SpeciesSelectionPage from './SpeciesSelectionPage';
 import EggSelectionPage from './EggSelectionPage';
+import HatchingJourneyPage from './HatchingJourneyPage';
 import DemoExplorer from './DemoExplorer';
 
 const navigation = [
@@ -207,8 +208,6 @@ if (activeOnboardingPage === 'join') {
   );
 }
 
-if (activeOnboardingPage === 'hatching') {
-  return <div>Hatching Journey — coming next.</div>;
 }
 
 return (
@@ -609,7 +608,16 @@ return (
           </section>
         )}
 
-        <div className="world-content">
+        <div className={`world-content ${
+  activeOnboardingPage === 'hatching' ? 'hatching-content' : ''
+}`}>
+  {activeOnboardingPage === 'hatching' ? (
+    <HatchingJourneyPage
+      selectedEgg={selectedEgg}
+      onNavigate={(page) => setActivePage(page)}
+    />
+  ) : (
+    <>
           <section className="world-stats">
             <article className="stat-card glass">
               <img
@@ -768,9 +776,11 @@ return (
           </section>
 
           <footer className="world-footer">
-            Made of little moments and shared memories ♡
-          </footer>
-        </div>
+  Made of little moments and shared memories ♡
+</footer>
+    </>
+  )}
+</div>
 
         
       </section>
