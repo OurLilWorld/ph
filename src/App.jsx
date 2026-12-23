@@ -9,6 +9,7 @@ import InvitationCodePage from './InvitationCodePage';
 import SpeciesSelectionPage from './SpeciesSelectionPage';
 import EggSelectionPage from './EggSelectionPage';
 import HatchingJourneyPage from './HatchingJourneyPage';
+import DailyCheckInPage from './DailyCheckInPage';
 import DemoExplorer from './DemoExplorer';
 
 const navigation = [
@@ -102,6 +103,7 @@ useEffect(() => {
 }, [activeOnboardingPage]);
   
   const [activePage, setActivePage] = useState('Home');
+  const [showDailyCheckIn, setShowDailyCheckIn] = useState(false);
   const [caretakersOpen, setCaretakersOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [hatched, setHatched] = useState(false);
@@ -611,13 +613,21 @@ return (
         <div className={`world-content ${
   activeOnboardingPage === 'hatching' ? 'hatching-content' : ''
 }`}>
-  {activeOnboardingPage === 'hatching' ? (
-    <HatchingJourneyPage
-      selectedEgg={selectedEgg}
-      onNavigate={(page) => setActivePage(page)}
-    />
+
+          {activeOnboardingPage === 'hatching' ? (
+    showDailyCheckIn ? (
+      <DailyCheckInPage
+        onBack={() => setShowDailyCheckIn(false)}
+      />
+    ) : (
+      <HatchingJourneyPage
+        selectedEgg={selectedEgg}
+        onNavigate={(page) => setActivePage(page)}
+        onOpenCheckIn={() => setShowDailyCheckIn(true)}
+      />
+    )
   ) : (
-    <>
+          
           <section className="world-stats">
             <article className="stat-card glass">
               <img
