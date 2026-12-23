@@ -51,7 +51,7 @@
   padding: 18px;
   border: 1px solid rgba(255,255,255,.8);
   border-radius: 30px;
-  transform: translateY(-15);
+  transform: translateY(-15px);
   background: rgba(255,255,255,.28);
   backdrop-filter: blur(2px);
 }
