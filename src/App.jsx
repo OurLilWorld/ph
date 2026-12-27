@@ -1,4 +1,4 @@
-if { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import './App.css';
 
 import LoginPage from './LoginPage';
@@ -436,11 +436,11 @@ function App() {
                   setShowWorldSetup(false);
                   navigateOnboarding('create');
                 }}
-              >
+                            >
                 <img
                   className="world-choice-icon"
-                  src="/assets/icons/create-world.png"
-                  alt="Create a World"
+                  src="/assets/icons/join-world.png"
+                  alt="Join a World"
                 />
 
                 <span className="world-choice-copy">
