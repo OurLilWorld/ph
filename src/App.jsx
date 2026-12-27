@@ -709,27 +709,24 @@ function App() {
               : ''
           }`}
         >
-          {activeOnboardingPage === 'hatching' ? (
-                    {activePage === 'Chat' ? (
-            <ChatPage
-              isHatched={hatched}
-              selectedEgg={selectedEgg}
-            />
-          ) : activeOnboardingPage === 'hatching' ? (
-            showDailyCheckIn ? (
-              <DailyCheckInPage
-                onBack={closeDailyCheckIn}
-              />
-            ) : (
-              <HatchingJourneyPage
-                selectedEgg={selectedEgg}
-                onNavigate={(page) => navigateMainPage(page)}
-                onOpenCheckIn={openDailyCheckIn}
-              />
-            )
-          ) : (
-              <>
-                <section className="world-stats">
+          {activePage === 'Chat' ? (
+  <ChatPage
+    isHatched={hatched}
+    selectedEgg={selectedEgg}
+  />
+) : activeOnboardingPage === 'hatching' ? (
+  showDailyCheckIn ? (
+    <DailyCheckInPage
+      onBack={closeDailyCheckIn}
+    />
+  ) : (
+    <HatchingJourneyPage
+      selectedEgg={selectedEgg}
+      onNavigate={(page) => navigateMainPage(page)}
+      onOpenCheckIn={openDailyCheckIn}
+    />
+  )
+) : (
                   <article className="stat-card glass">
                     <img
                       className="stat-image"
