@@ -19,10 +19,11 @@ const activities = [
   },
 ];
 
-const eggImages = {
-  Sweetheart: 'sweetheart-egg.webp',
-  Dreamy: 'dreamy-egg.webp',
-  'Royal Blossom': 'royal-blossom-egg.webp',
+  const eggImage =
+    eggImages[selectedEgg] || eggImages['Royal Blossom'];
+
+  const dailyCheckInComplete = getDailyCheckInStatus();
+  const completedCount = dailyCheckInComplete ? 1 : 0;
 };
 
 function getTodayKey() {
@@ -90,7 +91,7 @@ export default function HatchingJourneyPage({
       <section className="hatching-activities">
         <header className="hatching-activities-header">
           <h3>✦ Today's shared activities</h3>
-          <span>0 of 3 completed</span>
+          <span>{completedCount} of 3 completed</span>
         </header>
 
         <div className="hatching-activity-list">
@@ -115,7 +116,12 @@ onClick={
                 <small>{activity.detail}</small>
               </span>
 
-              <span className="hatching-arrow">›</span>
+               <span className="hatching-arrow">
+  {activity.title === 'Daily Check-in' && dailyCheckInComplete
+    ? '✓'
+    : '›'}
+</span>
+              
             </button>
           ))}
         </div>
