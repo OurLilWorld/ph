@@ -35,13 +35,15 @@ export default function ChatPage({
 
   const selectedEggImage = eggImages[selectedEgg];
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'end',
-    });
-  }, [messages]);
+    useEffect(() => {
+  const conversation = messagesEndRef.current?.parentElement;
 
+  conversation?.scrollTo({
+    top: conversation.scrollHeight,
+    behavior: 'smooth',
+  });
+}, [messages]);
+  
   const sendMessage = (event) => {
     event.preventDefault();
 
@@ -67,15 +69,6 @@ export default function ChatPage({
 
   return (
     <main className="chat-page">
-                  <header className="chat-header">
-        <button
-          className="chat-info-button"
-          type="button"
-          aria-label="World information"
-        >
-          <span>ⓘ</span>
-        </button>
-      </header>
 
       <section className="chat-world-info">
         <div className="chat-info-item">
