@@ -11,6 +11,7 @@ import EggSelectionPage from './EggSelectionPage';
 import HatchingJourneyPage from './HatchingJourneyPage';
 import DailyCheckInPage from './DailyCheckInPage';
 import DemoExplorer from './DemoExplorer';
+import ChatPage from './ChatPage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
@@ -720,6 +721,11 @@ function App() {
                   onOpenCheckIn={openDailyCheckIn}
                 />
               )
+                        ) : activePage === 'Chat' ? (
+              <ChatPage
+                isHatched={hatched}
+                selectedEgg={selectedEgg}
+              />
             ) : (
               <>
                 <section className="world-stats">
