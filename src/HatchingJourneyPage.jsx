@@ -5,17 +5,17 @@ const activities = [
   {
     icon: 'calendar',
     title: 'Daily Check-in',
-    detail: 'Both caretakers check in',
+    detail: 'Both caretakers check in today',
   },
   {
     icon: 'wish',
     title: 'Choose a Wish',
-    detail: "Answer today's question together",
+    detail: "Answer today's two personality questions",
   },
   {
-    icon: 'chat',
-    title: 'Chat Together',
-    detail: 'Send at least 2 messages each',
+    icon: 'discovery',
+    title: 'Egg Discovery',
+    detail: 'Discover something about your little egg',
   },
 ];
 
@@ -87,7 +87,7 @@ onClick={
             >
               <span className="hatching-activity-icon">
                 {activity.icon === 'calendar' ? '▦' :
-                 activity.icon === 'wish' ? '☆' : '▤'}
+ activity.icon === 'wish' ? '☆' : '✧'}
               </span>
 
               <span className="hatching-activity-copy">
