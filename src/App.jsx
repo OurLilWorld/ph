@@ -776,11 +776,16 @@ if (showLogin) {
     <DailyCheckInPage
       onBack={closeDailyCheckIn}
     />
+  ) : showChooseWish ? (
+    <ChooseWishPage
+      onBack={closeChooseWish}
+    />
   ) : (
     <HatchingJourneyPage
       selectedEgg={selectedEgg}
       onNavigate={(page) => navigateMainPage(page)}
       onOpenCheckIn={openDailyCheckIn}
+      onOpenChooseWish={openChooseWish}
     />
   )
 ) : (
