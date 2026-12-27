@@ -427,7 +427,7 @@ function App() {
             </p>
 
             <div className="world-choice-list">
-              <button
+                            <button
                 className={`world-choice-card ${
                   worldChoice === 'create' ? 'selected' : ''
                 }`}
@@ -436,11 +436,11 @@ function App() {
                   setShowWorldSetup(false);
                   navigateOnboarding('create');
                 }}
-                            >
+              >
                 <img
                   className="world-choice-icon"
-                  src="/assets/icons/join-world.png"
-                  alt="Join a World"
+                  src="/assets/icons/create-world.png"
+                  alt="Create a World"
                 />
 
                 <span className="world-choice-copy">
@@ -463,6 +463,7 @@ function App() {
                   navigateOnboarding('join');
                 }}
               >
+                <img
                   className="world-choice-icon"
                   src="/assets/icons/join-world.png"
                   alt="Join a World"
