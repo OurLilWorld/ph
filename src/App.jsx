@@ -322,6 +322,21 @@ function App() {
     );
   }
 
+    if (activePage === 'Chat') {
+    return (
+      <>
+        <main className="chat-standalone">
+          <ChatPage
+            isHatched={hatched}
+            selectedEgg={selectedEgg}
+            onBack={() => navigateMainPage('Home')}
+          />
+        </main>
+        {pageLoader}
+      </>
+    );
+  }
+
   return (
     <main className="world-home">
       {pageLoader}
