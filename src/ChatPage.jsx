@@ -2,7 +2,10 @@
 import { useState, useRef, useEffect } from 'react';
 import './ChatPage.css';
 
-export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
+export default function ChatPage({
+  isHatched = false,
+  selectedEgg = '',
+}) {
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([
     {
@@ -23,8 +26,19 @@ export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
 
   const messagesEndRef = useRef(null);
 
+  const eggImages = {
+    Sweetheart: '/assets/egg/sweetheart-egg.webp',
+    Dreamy: '/assets/egg/dreamy-egg.webp',
+    'Royal Blossom': '/assets/egg/royal-blossom-egg.webp',
+  };
+
+  const selectedEggImage = eggImages[selectedEgg];
+
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'end',
+    });
   }, [messages]);
 
   const sendMessage = (event) => {
@@ -59,7 +73,11 @@ export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
           <p>A little space for the three of you ♡</p>
         </div>
 
-        <button className="chat-info-button" type="button" aria-label="World information">
+        <button
+          className="chat-info-button"
+          type="button"
+          aria-label="World information"
+        >
           <span>ⓘ</span>
         </button>
       </header>
@@ -105,18 +123,31 @@ export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
 
         <div className={`chat-pet-display ${isHatched ? 'hatched' : 'unhatched'}`}>
           {isHatched ? (
-            <div className="chat-pet-placeholder" role="img" aria-label="Bunbun">
+            <div
+              className="chat-pet-placeholder"
+              role="img"
+              aria-label="Bunbun"
+            >
               🐰
             </div>
+          ) : selectedEggImage ? (
+            <img
+              className="chat-egg-image"
+              src={selectedEggImage}
+              alt={`${selectedEgg} egg`}
+              draggable="false"
+            />
           ) : (
-            <div className="chat-egg-placeholder" role="img" aria-label="Your selected egg">
-              <span>🥚</span>
-            </div>
+            <span className="chat-egg-empty">
+              No egg selected
+            </span>
           )}
         </div>
 
         <div className="chat-pet-status">
-          {isHatched ? 'Bunbun is here with you ♡' : 'Something little is waiting to hatch...'}
+          {isHatched
+            ? 'Bunbun is here with you ♡'
+            : 'Something little is waiting to hatch...'}
         </div>
       </section>
 
@@ -154,7 +185,7 @@ export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
         <button
           type="button"
           className="chat-composer-icon"
-          aria-label="Emoji"
+          aria-label="Add heart"
           onClick={() => setMessage((current) => current + ' ♡')}
         >
           ♡
@@ -184,4 +215,3 @@ export default function ChatPage({ isHatched = false, selectedEgg = '' }) {
     </main>
   );
 }
-
