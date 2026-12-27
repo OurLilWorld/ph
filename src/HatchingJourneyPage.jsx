@@ -1,4 +1,3 @@
-
 import './HatchingJourneyPage.css';
 
 const activities = [
@@ -19,11 +18,10 @@ const activities = [
   },
 ];
 
-  const eggImage =
-    eggImages[selectedEgg] || eggImages['Royal Blossom'];
-
-  const dailyCheckInComplete = getDailyCheckInStatus();
-  const completedCount = dailyCheckInComplete ? 1 : 0;
+const eggImages = {
+  Sweetheart: 'sweetheart-egg.webp',
+  Dreamy: 'dreamy-egg.webp',
+  'Royal Blossom': 'royal-blossom-egg.webp',
 };
 
 function getTodayKey() {
@@ -54,9 +52,11 @@ export default function HatchingJourneyPage({
   const eggImage =
     eggImages[selectedEgg] || eggImages['Royal Blossom'];
 
+  const dailyCheckInComplete = getDailyCheckInStatus();
+  const completedCount = dailyCheckInComplete ? 1 : 0;
+
   return (
     <main className="hatching-journey-page">
-
       <div className="hatching-progress">
         {['World', 'Invite', 'Species', 'Egg', 'Hatching'].map(
           (step, index) => (
@@ -100,15 +100,18 @@ export default function HatchingJourneyPage({
               className="hatching-activity"
               key={activity.title}
               type="button"
-onClick={
-  activity.title === 'Daily Check-in'
-    ? onOpenCheckIn
-    : undefined
-}
+              onClick={
+                activity.title === 'Daily Check-in'
+                  ? onOpenCheckIn
+                  : undefined
+              }
             >
               <span className="hatching-activity-icon">
-                {activity.icon === 'calendar' ? '▦' :
- activity.icon === 'wish' ? '☆' : '✧'}
+                {activity.icon === 'calendar'
+                  ? '▦'
+                  : activity.icon === 'wish'
+                    ? '☆'
+                    : '✧'}
               </span>
 
               <span className="hatching-activity-copy">
@@ -116,20 +119,20 @@ onClick={
                 <small>{activity.detail}</small>
               </span>
 
-               <span className="hatching-arrow">
-  {activity.title === 'Daily Check-in' && dailyCheckInComplete
-    ? '✓'
-    : '›'}
-</span>
-              
+              <span className="hatching-arrow">
+                {activity.title === 'Daily Check-in' &&
+                dailyCheckInComplete
+                  ? '✓'
+                  : '›'}
+              </span>
             </button>
           ))}
         </div>
       </section>
 
       <button className="hatching-begin">
-  Start Our Journey <span>➜</span>
-</button>
+        Start Our Journey <span>➜</span>
+      </button>
 
       <section className="hatching-quick-links">
         <button onClick={() => onNavigate('Chat')}>
@@ -147,7 +150,6 @@ onClick={
           <strong>Memories</strong>
         </button>
       </section>
-
     </main>
   );
 }
