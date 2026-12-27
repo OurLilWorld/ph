@@ -13,6 +13,7 @@ import DailyCheckInPage from './DailyCheckInPage';
 import DemoExplorer from './DemoExplorer';
 import ChatPage from './ChatPage';
 import AvatarSelectionPage from './AvatarSelectionPage';
+import ChooseWishPage from './ChooseWishPage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
@@ -73,7 +74,8 @@ function App() {
 
   const [activePage, setActivePage] = useState('Home');
   const [showDailyCheckIn, setShowDailyCheckIn] = useState(false);
-
+const [showChooseWish, setShowChooseWish] = useState(false);
+  
   const [menuOpen, setMenuOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicVolume, setMusicVolume] = useState(0.35);
@@ -150,6 +152,17 @@ const handleAvatarContinue = (avatar) => {
     setShowDailyCheckIn(false);
     setIsPageLoading(true);
   };
+
+  const openChooseWish = () => {
+  setShowChooseWish(true);
+  setIsPageLoading(true);
+};
+
+const closeChooseWish = () => {
+  setShowChooseWish(false);
+  setIsPageLoading(true);
+};
+  
 
   // Reusable page-loading overlay
   const pageLoader = isPageLoading ? (
