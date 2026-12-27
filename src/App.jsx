@@ -727,7 +727,9 @@ function App() {
     />
   )
 ) : (
-                  <article className="stat-card glass">
+  <>
+    <section className="world-stats">
+      <article className="stat-card glass">
                     <img
                       className="stat-image"
                       src="/assets/icons/world-day.png"
