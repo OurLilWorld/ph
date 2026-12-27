@@ -1798,3 +1798,23 @@ transform-origin: center bottom;
     display: none;
   }
 }
+
+/* CHAT PAGE — MUSIC CONTROLS */
+
+.world-home.chat-mode .music-toggle {
+  top: 16px;
+  right: 20px;
+  bottom: auto;
+  z-index: 110;
+}
+
+.world-home.chat-mode .music-hint {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .world-home.chat-mode .music-toggle {
+    top: 12px;
+    right: 14px;
+  }
+}
