@@ -714,5 +714,231 @@ function App() {
                 onBack={closeDailyCheckIn}
               />
             ) : (
-              <HatchingJourneyPage
-              
+                              <HatchingJourneyPage
+                  selectedEgg={selectedEgg}
+                  onNavigate={(page) => navigateMainPage(page)}
+                  onOpenCheckIn={openDailyCheckIn}
+                />
+              )
+            ) : (
+              <>
+                <section className="world-stats">
+                  <article className="stat-card glass">
+                    <img
+                      className="stat-image"
+                      src="/assets/icons/world-day.png"
+                      alt="World Day"
+                    />
+                    <div>
+                      <span className="stat-label">WORLD DAY</span>
+                      <strong>Day 1</strong>
+                    </div>
+                  </article>
+
+                  <article className="stat-card glass">
+                    <img
+                      className="stat-image"
+                      src="/assets/streaks/streak-locked.png"
+                      alt="Shared Streak"
+                    />
+                    <div>
+                      <span className="stat-label">SHARED STREAK</span>
+                      <strong>0 days</strong>
+                    </div>
+                  </article>
+                </section>
+
+                <section className="pet-world">
+                  <div className="pet-world-heading">
+                    <span className="world-tag">✦ YOUR MAGICAL WORLD ✦</span>
+                    <span className="world-day-label">A new story begins</span>
+                  </div>
+
+                  <div className="pet-scene">
+                    <div className="scene-sparkle sparkle-a">✧</div>
+                    <div className="scene-sparkle sparkle-b">✦</div>
+                    <div className="scene-sparkle sparkle-c">✧</div>
+
+                    <div className="pet-placeholder">
+                      {hatched ? (
+                        <div className="hatched-placeholder">
+                          <span className="pet-symbol">🐰</span>
+                          <span className="pet-caption">Your little companion</span>
+                        </div>
+                      ) : (
+                        <div className="egg-placeholder">
+                          <div className="egg-glow" />
+                          <img
+                            className="egg-image"
+                            src="/assets/egg/mystery-egg.png"
+                            alt="Mystery Egg"
+                          />
+                          <span className="egg-caption">
+                            A little life is waiting...
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {!hatched && (
+                      <div className="egg-progress">
+                        <div className="progress-heading">
+                          <span>Our hatching journey</span>
+                          <strong>0/3 shared days</strong>
+                        </div>
+                        <div className="progress-track">
+                          <div
+                            className="progress-fill"
+                            style={{ width: '0%' }}
+                          />
+                        </div>
+                        <p>
+                          Complete three shared streak days to welcome your companion.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="pet-world-footer">
+                    <span>♡</span>
+                    <p>
+                      {hatched
+                        ? 'A new adventure awaits the three of you.'
+                        : 'Your little story is just beginning.'}
+                    </p>
+                  </div>
+                </section>
+
+                <section className="daily-section">
+                  <div className="section-title-row">
+                    <div>
+                      <span className="section-eyebrow">GROW CLOSER EVERY DAY</span>
+                      <h2>Today's little activities</h2>
+                    </div>
+                    <span className="task-count">
+                      {completedTasks.length}/3
+                    </span>
+                  </div>
+
+                  <div className="task-list">
+                    {dailyTasks.map((task, index) => (
+                      <button
+                        key={task.title}
+                        className={`task-card glass ${
+                          completedTasks.includes(index) ? 'task-complete' : ''
+                        }`}
+                        onClick={() => {
+                          playSfx('ui-card-tap');
+                          toggleTask(index);
+                        }}
+                      >
+                        <span className="task-icon">
+                          <img
+                            src={`/assets/icons/${
+                              ['chat.png', 'play.png', 'memories.png'][index]
+                            }`}
+                            alt=""
+                          />
+                        </span>
+                        <span className="task-copy">
+                          <strong>{task.title}</strong>
+                          <small>{task.detail}</small>
+                        </span>
+                        <span className="task-check">
+                          {completedTasks.includes(index) ? '✓' : '○'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="quick-section">
+                  <div className="section-title-row">
+                    <div>
+                      <span className="section-eyebrow">
+                        SPEND A LITTLE TIME TOGETHER
+                      </span>
+                      <h2>Explore your world</h2>
+                    </div>
+                  </div>
+
+                  <div className="quick-grid">
+                    <button
+                      className="quick-card glass"
+                      onClick={() => {
+                        playSfx('ui-card-tap');
+                        navigateMainPage('Chat');
+                      }}
+                    >
+                      <span className="quick-icon quick-pink">
+                        <img src="/assets/icons/chat.png" alt="" />
+                      </span>
+                      <strong>Chat</strong>
+                      <small>Talk together</small>
+                    </button>
+
+                    <button
+                      className="quick-card glass"
+                      onClick={() => {
+                        playSfx('ui-card-tap');
+                        navigateMainPage('Play');
+                      }}
+                    >
+                      <span className="quick-icon quick-lavender">
+                        <img src="/assets/icons/play.png" alt="" />
+                      </span>
+                      <strong>Play</strong>
+                      <small>Have fun together</small>
+                    </button>
+
+                    <button
+                      className="quick-card glass"
+                      onClick={() => {
+                        playSfx('ui-card-tap');
+                        navigateMainPage('Memories');
+                      }}
+                    >
+                      <span className="quick-icon quick-blue">
+                        <img src="/assets/icons/memories.png" alt="" />
+                      </span>
+                      <strong>Memories</strong>
+                      <small>Keep little moments</small>
+                    </button>
+                  </div>
+                </section>
+
+                <footer className="world-footer">
+                  Made of little moments and shared memories ♡
+                </footer>
+              </>
+            )}
+        </div>
+      </section>
+
+      {!musicPlaying && (
+        <img
+          className="music-hint"
+          src="/assets/music-hint.png"
+          alt="Tap to play music if it doesn't start automatically."
+        />
+      )}
+
+      <button
+        className="music-toggle"
+        onClick={toggleMusic}
+        aria-label={
+          musicPlaying ? 'Pause background music' : 'Play background music'
+        }
+        title={musicPlaying ? 'Pause music' : 'Play music'}
+      >
+        <img
+          src="/assets/icons/music-speaker.png"
+          alt=""
+          className="music-speaker-icon"
+        />
+      </button>
+    </main>
+  );
+}
+
+export default App;
