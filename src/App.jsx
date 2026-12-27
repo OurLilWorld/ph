@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+if { useState, useRef, useEffect, useCallback } from 'react';
 import './App.css';
 
 import LoginPage from './LoginPage';
@@ -322,23 +322,8 @@ function App() {
     );
   }
 
-    if (activePage === 'Chat') {
-    return (
-      <>
-        <main className="chat-standalone">
-          <ChatPage
-            isHatched={hatched}
-            selectedEgg={selectedEgg}
-            onBack={() => navigateMainPage('Home')}
-          />
-        </main>
-        {pageLoader}
-      </>
-    );
-  }
-
   return (
-    <main className="world-home">
+     <main className={`world-home ${activePage === 'Chat' ? 'chat-mode' : ''}`}>
       {pageLoader}
 
       {/* Terms */}
@@ -478,7 +463,6 @@ function App() {
                   navigateOnboarding('join');
                 }}
               >
-                <img
                   className="world-choice-icon"
                   src="/assets/icons/join-world.png"
                   alt="Join a World"
