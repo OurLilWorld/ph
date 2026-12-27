@@ -12,6 +12,7 @@ import HatchingJourneyPage from './HatchingJourneyPage';
 import DailyCheckInPage from './DailyCheckInPage';
 import DemoExplorer from './DemoExplorer';
 import ChatPage from './ChatPage';
+import AvatarSelectionPage from './AvatarSelectionPage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
@@ -91,11 +92,38 @@ function App() {
     setShowTerms(true);
   };
 
-  const handleLoginContinue = () => {
-    localStorage.setItem('olw-demo-session', 'active');
-    setShowLogin(false);
-    setIsLoading(true);
-  };
+  const [showAvatarSelection, setShowAvatarSelection] = useState(false);
+const [pendingProfile, setPendingProfile] = useState(null);
+
+const handleLoginContinue = (data = {}) => {
+  if (data.isRegister) {
+    setPendingProfile({
+      displayName: data.displayName,
+      email: data.email,
+    });
+    setShowAvatarSelection(true);
+    return;
+  }
+
+  localStorage.setItem('olw-demo-session', 'active');
+  setShowLogin(false);
+  setIsLoading(true);
+};
+
+const handleAvatarContinue = (avatar) => {
+  if (!avatar) return;
+
+  localStorage.setItem('olw-demo-avatar', avatar);
+  localStorage.setItem(
+    'olw-demo-profile',
+    JSON.stringify(pendingProfile)
+  );
+  localStorage.setItem('olw-demo-session', 'active');
+
+  setShowAvatarSelection(false);
+  setShowLogin(false);
+  setIsLoading(true);
+};
 
   // Separate loading completion for page navigation
   const handlePageLoadingComplete = useCallback(() => {
@@ -214,10 +242,17 @@ function App() {
     );
   }
 
-  // Login screen keeps its original loading behavior
-  if (showLogin) {
-    return <LoginPage onContinue={handleLoginContinue} />;
-  }
+  // Required avatar selection after registration
+if (showAvatarSelection) {
+  return (
+    <AvatarSelectionPage onContinue={handleAvatarContinue} />
+  );
+}
+
+// Login screen
+if (showLogin) {
+  return <LoginPage onContinue={handleLoginContinue} />;
+}
 
   // Create World
   if (activeOnboardingPage === 'create') {
