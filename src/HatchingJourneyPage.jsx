@@ -26,11 +26,27 @@ const eggImages = {
 
 function getTodayKey() {
   const date = new Date();
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
 
-  return `${year}-${month}-${day}`;
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function getJourneyDay() {
+  const today = getTodayKey();
+  const startDate =
+    localStorage.getItem('olw-demo-hatching-start-date') || today;
+
+  const start = new Date(`${startDate}T00:00:00`);
+  const current = new Date(`${today}T00:00:00`);
+
+  const difference = Math.floor(
+    (current - start) / (1000 * 60 * 60 * 24)
+  );
+
+  return Math.min(Math.max(difference + 1, 1), 3);
 }
 
 function getDailyCheckInStatus() {
@@ -44,16 +60,45 @@ function getDailyCheckInStatus() {
   }
 }
 
+function getWishStatus() {
+  try {
+    const day = getJourneyDay();
+    const key = `olw-demo-wish-day-${day}`;
+    const answers = JSON.parse(localStorage.getItem(key)) || {};
+
+    return ['one', 'two'].every((caretaker) =>
+      [0, 1].every(
+        (index) => answers[caretaker]?.[(day - 1) * 2 + index]
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
 export default function HatchingJourneyPage({
   selectedEgg,
   onNavigate,
   onOpenCheckIn,
+  onOpenChooseWish,
 }) {
   const eggImage =
     eggImages[selectedEgg] || eggImages['Royal Blossom'];
 
   const dailyCheckInComplete = getDailyCheckInStatus();
-  const completedCount = dailyCheckInComplete ? 1 : 0;
+  const wishComplete = getWishStatus();
+
+  const completedCount =
+    Number(dailyCheckInComplete) + Number(wishComplete);
+
+  const startJourney = () => {
+    if (!localStorage.getItem('olw-demo-hatching-start-date')) {
+      localStorage.setItem(
+        'olw-demo-hatching-start-date',
+        getTodayKey()
+      );
+    }
+  };
 
   return (
     <main className="hatching-journey-page">
@@ -95,42 +140,53 @@ export default function HatchingJourneyPage({
         </header>
 
         <div className="hatching-activity-list">
-          {activities.map((activity) => (
-            <button
-              className="hatching-activity"
-              key={activity.title}
-              type="button"
-              onClick={
-                activity.title === 'Daily Check-in'
-                  ? onOpenCheckIn
-                  : undefined
-              }
-            >
-              <span className="hatching-activity-icon">
-                {activity.icon === 'calendar'
-                  ? '▦'
-                  : activity.icon === 'wish'
-                    ? '☆'
-                    : '✧'}
-              </span>
+          {activities.map((activity) => {
+            const completed =
+              activity.title === 'Daily Check-in'
+                ? dailyCheckInComplete
+                : activity.title === 'Choose a Wish'
+                  ? wishComplete
+                  : false;
 
-              <span className="hatching-activity-copy">
-                <strong>{activity.title}</strong>
-                <small>{activity.detail}</small>
-              </span>
+            return (
+              <button
+                className="hatching-activity"
+                key={activity.title}
+                type="button"
+                onClick={
+                  activity.title === 'Daily Check-in'
+                    ? onOpenCheckIn
+                    : activity.title === 'Choose a Wish'
+                      ? onOpenChooseWish
+                      : undefined
+                }
+              >
+                <span className="hatching-activity-icon">
+                  {activity.icon === 'calendar'
+                    ? '▦'
+                    : activity.icon === 'wish'
+                      ? '☆'
+                      : '✧'}
+                </span>
 
-              <span className="hatching-arrow">
-                {activity.title === 'Daily Check-in' &&
-                dailyCheckInComplete
-                  ? '✓'
-                  : '›'}
-              </span>
-            </button>
-          ))}
+                <span className="hatching-activity-copy">
+                  <strong>{activity.title}</strong>
+                  <small>{activity.detail}</small>
+                </span>
+
+                <span className="hatching-arrow">
+                  {completed ? '✓' : '›'}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      <button className="hatching-begin">
+      <button
+        className="hatching-begin"
+        onClick={startJourney}
+      >
         Start Our Journey <span>➜</span>
       </button>
 
