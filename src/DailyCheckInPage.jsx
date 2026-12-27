@@ -1,16 +1,48 @@
+import { useState } from 'react';
 import './DailyCheckInPage.css';
 
+const caretakers = [
+  { id: 'one', name: 'Caretaker One', role: 'World creator' },
+  { id: 'two', name: 'Caretaker Two', role: 'World caretaker' },
+];
+
+function getTodayKey() {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
 export default function DailyCheckInPage({ onBack }) {
+  const todayKey = getTodayKey();
+  const storageKey = `olw-demo-checkin-${todayKey}`;
+
+  const [checkedIn, setCheckedIn] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey)) || [];
+    } catch {
+      return [];
+    }
+  });
+
   const today = new Date().toLocaleDateString(undefined, {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
   });
 
-  const caretakers = [
-    { name: 'Caretaker One', role: 'World creator' },
-    { name: 'Caretaker Two', role: 'World caretaker' },
-  ];
+  const handleCheckIn = (caretakerId) => {
+    if (checkedIn.includes(caretakerId)) return;
+
+    const updated = [...checkedIn, caretakerId];
+
+    setCheckedIn(updated);
+    localStorage.setItem(storageKey, JSON.stringify(updated));
+  };
+
+  const bothCheckedIn = checkedIn.length === 2;
 
   return (
     <main className="checkin-page">
@@ -26,20 +58,34 @@ export default function DailyCheckInPage({ onBack }) {
       </section>
 
       <section className="checkin-cards">
-        {caretakers.map((caretaker) => (
-          <article className="checkin-card" key={caretaker.name}>
-            <div className="checkin-avatar">♡</div>
-            <div className="checkin-info">
-              <strong>{caretaker.name}</strong>
-              <small>{caretaker.role}</small>
-            </div>
-            <span className="checkin-status">Pending</span>
-          </article>
-        ))}
+        {caretakers.map((caretaker) => {
+          const completed = checkedIn.includes(caretaker.id);
+
+          return (
+            <article className="checkin-card" key={caretaker.id}>
+              <div className="checkin-avatar">♡</div>
+
+              <div className="checkin-info">
+                <strong>{caretaker.name}</strong>
+                <small>{caretaker.role}</small>
+              </div>
+
+              <button
+                className="checkin-status"
+                disabled={completed}
+                onClick={() => handleCheckIn(caretaker.id)}
+              >
+                {completed ? '✓ Checked in' : 'Check in'}
+              </button>
+            </article>
+          );
+        })}
       </section>
 
       <p className="checkin-note">
-        Both caretakers need to check in today.
+        {bothCheckedIn
+          ? "Both caretakers have checked in today. ♡"
+          : 'Both caretakers need to check in today.'}
       </p>
     </main>
   );
