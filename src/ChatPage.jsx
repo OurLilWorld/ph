@@ -67,18 +67,8 @@ export default function ChatPage({
 
   return (
     <main className="chat-page">
-            <header className="chat-header">
+                  <header className="chat-header">
         <button
-          className="chat-back-button"
-          type="button"
-          onClick={onBack}
-          aria-label="Back to Home"
-        >
-          ←
-        </button>
-
-        <div>
-      <button
           className="chat-info-button"
           type="button"
           aria-label="World information"
