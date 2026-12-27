@@ -5,6 +5,7 @@ import './ChatPage.css';
 export default function ChatPage({
   isHatched = false,
   selectedEgg = '',
+  onBack,
 }) {
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([
@@ -66,14 +67,18 @@ export default function ChatPage({
 
   return (
     <main className="chat-page">
-      <header className="chat-header">
-        <div>
-          <span className="chat-eyebrow">YOUR LITTLE WORLD</span>
-          <h1>Our Conversation</h1>
-          <p>A little space for the three of you ♡</p>
-        </div>
-
+            <header className="chat-header">
         <button
+          className="chat-back-button"
+          type="button"
+          onClick={onBack}
+          aria-label="Back to Home"
+        >
+          ←
+        </button>
+
+        <div>
+      <button
           className="chat-info-button"
           type="button"
           aria-label="World information"
