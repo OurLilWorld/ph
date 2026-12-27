@@ -1,29 +1,51 @@
 .chat-page {
   width: 100%;
-  max-width: 1050px;
-  height: calc(100dvh - 120px);
-  min-height: 520px;
-  margin: 0 auto;
-  padding: 12px 0 16px;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 20px clamp(16px, 4vw, 60px);
   box-sizing: border-box;
   color: #493852;
   display: flex;
   flex-direction: column;
   gap: 14px;
   overflow: hidden;
-
   background-image: url('/assets/backgrounds/chat-background-desktop.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+.chat-standalone {
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 .chat-header {
   flex-shrink: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+}
+
+.chat-back-button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: rgba(255,255,255,.5);
+  color: #806b91;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.chat-header > div {
+  flex: 1;
 }
 
 .chat-eyebrow {
@@ -376,14 +398,14 @@
 }
 
 @media (max-width: 760px) {
-  .chat-page {
-    height: calc(100dvh - 90px);
-    min-height: 480px;
-    padding: 8px 0 12px;
-    gap: 12px;
 
-    background-image: url('/assets/backgrounds/chat-background-mobile.webp');
-    background-position: center;
+  .chat-page {
+  height: 100dvh;
+  min-height: 0;
+  padding: 12px 14px;
+  gap: 12px;
+  background-image: url('/assets/backgrounds/chat-background-mobile.webp');
+  background-position: center;
   }
 
   .chat-header h1 {
