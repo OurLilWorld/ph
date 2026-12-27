@@ -339,7 +339,7 @@ if (showLogin) {
     );
   }
 
-  // Join World
+    // Join World
   if (activeOnboardingPage === 'join') {
     return (
       <>
@@ -349,14 +349,23 @@ if (showLogin) {
             navigateOnboarding('');
           }}
           onJoin={(code) => {
-            console.log('Invitation code entered:', code);
+            localStorage.setItem(
+              'olw-demo-joined-invitation-code',
+              code
+            );
+
+            setWorldName(
+              localStorage.getItem('olw-draft-world-name') || ''
+            );
+
+            navigateOnboarding('species');
           }}
         />
         {pageLoader}
       </>
     );
   }
-
+  
   return (
      <main className={`world-home ${activePage === 'Chat' ? 'chat-mode' : ''}`}>
       {pageLoader}
