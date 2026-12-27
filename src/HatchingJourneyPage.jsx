@@ -25,6 +25,26 @@ const eggImages = {
   'Royal Blossom': 'royal-blossom-egg.webp',
 };
 
+function getTodayKey() {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+function getDailyCheckInStatus() {
+  try {
+    const key = `olw-demo-checkin-${getTodayKey()}`;
+    const checkedIn = JSON.parse(localStorage.getItem(key)) || [];
+
+    return checkedIn.includes('one') && checkedIn.includes('two');
+  } catch {
+    return false;
+  }
+}
+
 export default function HatchingJourneyPage({
   selectedEgg,
   onNavigate,
