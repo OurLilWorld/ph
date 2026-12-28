@@ -1,4 +1,3 @@
-
 {
   "name": "our-little-world",
   "private": true,
@@ -10,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@neon/neon-js": "^0.10.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
