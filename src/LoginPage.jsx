@@ -1,5 +1,5 @@
-
 import { useState } from 'react';
+import { auth } from './auth';
 import './LoginPage.css';
 
 export default function LoginPage({ onContinue }) {
@@ -10,11 +10,14 @@ export default function LoginPage({ onContinue }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const isLogin = mode === 'login';
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+
     setMessage('');
 
     if (!isLogin && password !== confirmPassword) {
@@ -22,11 +25,38 @@ export default function LoginPage({ onContinue }) {
       return;
     }
 
-    onContinue?.({
-      isRegister: !isLogin,
-      displayName: displayName.trim(),
-      email: email.trim(),
-    });
+    setIsSubmitting(true);
+
+    try {
+      if (isLogin) {
+        await auth.signIn.email({
+          email: email.trim(),
+          password,
+          rememberMe: true,
+        });
+
+        onContinue?.({ isRegister: false });
+      } else {
+        await auth.signUp.email({
+          name: displayName.trim(),
+          email: email.trim(),
+          password,
+        });
+
+        onContinue?.({
+          isRegister: true,
+          displayName: displayName.trim(),
+          email: email.trim(),
+        });
+      }
+    } catch (error) {
+      console.error('Authentication error:', error);
+      setMessage(
+        error?.message || 'Something went wrong. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleModeSwitch = () => {
@@ -132,8 +162,16 @@ export default function LoginPage({ onContinue }) {
             </div>
           )}
 
-          <button type="submit" className="login-submit">
-            {isLogin ? 'Log In' : 'Create Account'}
+          <button
+            type="submit"
+            className="login-submit"
+            disabled={isSubmitting}
+          >
+            {isSubmitting
+              ? 'Please wait...'
+              : isLogin
+                ? 'Log In'
+                : 'Create Account'}
             <span>✦</span>
           </button>
 
@@ -150,7 +188,11 @@ export default function LoginPage({ onContinue }) {
               ? "Don't have an account?"
               : 'Already have an account?'}
           </span>
-          <button type="button" onClick={handleModeSwitch}>
+          <button
+            type="button"
+            onClick={handleModeSwitch}
+            disabled={isSubmitting}
+          >
             {isLogin ? 'Create an Account' : 'Log In'}
           </button>
         </div>
