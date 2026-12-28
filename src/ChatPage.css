@@ -504,3 +504,130 @@
     animation: none;
   }
 }
+
+/* ================================
+   CHAT TOGETHER
+================================ */
+
+.chat-together-panel {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 18px;
+  background: rgba(255,255,255,.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.chat-caretaker-switch {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.55);
+}
+
+.chat-caretaker-switch button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 88px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #806b91;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-caretaker-switch button span {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: .75;
+}
+
+.chat-caretaker-switch button.active {
+  border-color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.9);
+  color: #76558b;
+  box-shadow: 0 3px 10px rgba(107,78,126,.08);
+}
+
+.chat-together-progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-together-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #765b83;
+  font-size: 11px;
+}
+
+.chat-together-copy span {
+  color: #9a83a4;
+  text-align: right;
+}
+
+.chat-together-track {
+  height: 5px;
+  margin: 7px 0 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(177,151,190,.2);
+}
+
+.chat-together-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c6a5d8, #e4bfd9);
+  transition: width .2s ease;
+}
+
+.chat-together-progress small {
+  color: #9a879f;
+  font-size: 9px;
+}
+
+/* Caretaker 2 message alignment */
+
+.chat-message.caretaker-two {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.chat-message.caretaker-two .chat-message-bubble {
+  border-radius: 17px 17px 5px 17px;
+  background: linear-gradient(135deg, #e9d9f3, #f4e1ee);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .chat-together-panel {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .chat-caretaker-switch button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chat-together-copy {
+    font-size: 10px;
+  }
+}
