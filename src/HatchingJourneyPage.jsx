@@ -12,9 +12,9 @@ const activities = [
     detail: "Answer today's two personality questions",
   },
   {
-    icon: 'discovery',
-    title: 'Egg Discovery',
-    detail: 'Discover something about your little egg',
+    icon: 'chat',
+    title: 'Chat Together',
+    detail: 'Each caretaker sends at least two messages',
   },
 ];
 
@@ -36,8 +36,10 @@ function getTodayKey() {
 
 function getJourneyDay() {
   const today = getTodayKey();
+
   const startDate =
-    localStorage.getItem('olw-demo-hatching-start-date') || today;
+    localStorage.getItem('olw-demo-hatching-start-date') ||
+    today;
 
   const start = new Date(`${startDate}T00:00:00`);
   const current = new Date(`${today}T00:00:00`);
@@ -52,9 +54,13 @@ function getJourneyDay() {
 function getDailyCheckInStatus() {
   try {
     const key = `olw-demo-checkin-${getTodayKey()}`;
-    const checkedIn = JSON.parse(localStorage.getItem(key)) || [];
+    const checkedIn =
+      JSON.parse(localStorage.getItem(key)) || [];
 
-    return checkedIn.includes('one') && checkedIn.includes('two');
+    return (
+      checkedIn.includes('one') &&
+      checkedIn.includes('two')
+    );
   } catch {
     return false;
   }
@@ -64,12 +70,39 @@ function getWishStatus() {
   try {
     const day = getJourneyDay();
     const key = `olw-demo-wish-day-${day}`;
-    const answers = JSON.parse(localStorage.getItem(key)) || {};
+
+    const answers =
+      JSON.parse(localStorage.getItem(key)) || {};
 
     return ['one', 'two'].every((caretaker) =>
       [0, 1].every(
-        (index) => answers[caretaker]?.[(day - 1) * 2 + index]
+        (index) =>
+          answers[caretaker]?.[(day - 1) * 2 + index]
       )
+    );
+  } catch {
+    return false;
+  }
+}
+
+function getChatTogetherStatus() {
+  try {
+    const key = `olw-demo-chat-together-${getTodayKey()}`;
+
+    const messages =
+      JSON.parse(localStorage.getItem(key)) || [];
+
+    const caretakerOneCount = messages.filter(
+      (item) => item.caretaker === 'one'
+    ).length;
+
+    const caretakerTwoCount = messages.filter(
+      (item) => item.caretaker === 'two'
+    ).length;
+
+    return (
+      caretakerOneCount >= 2 &&
+      caretakerTwoCount >= 2
     );
   } catch {
     return false;
@@ -85,11 +118,19 @@ export default function HatchingJourneyPage({
   const eggImage =
     eggImages[selectedEgg] || eggImages['Royal Blossom'];
 
-  const dailyCheckInComplete = getDailyCheckInStatus();
-  const wishComplete = getWishStatus();
+  const dailyCheckInComplete =
+    getDailyCheckInStatus();
+
+  const wishComplete =
+    getWishStatus();
+
+  const chatTogetherComplete =
+    getChatTogetherStatus();
 
   const completedCount =
-    Number(dailyCheckInComplete) + Number(wishComplete);
+    Number(dailyCheckInComplete) +
+    Number(wishComplete) +
+    Number(chatTogetherComplete);
 
   const startJourney = () => {
     if (!localStorage.getItem('olw-demo-hatching-start-date')) {
@@ -120,12 +161,14 @@ export default function HatchingJourneyPage({
 
       <section className="hatching-hero">
         <h2>Your little adventure begins ✨</h2>
+
         <p>
           Three days together until your egg is ready to hatch.
         </p>
 
         <div className="hatching-egg">
           <div className="hatching-rays" />
+
           <img
             src={`/assets/egg/${eggImage}`}
             alt="Your selected egg"
@@ -136,6 +179,7 @@ export default function HatchingJourneyPage({
       <section className="hatching-activities">
         <header className="hatching-activities-header">
           <h3>✦ Today's shared activities</h3>
+
           <span>{completedCount} of 3 completed</span>
         </header>
 
@@ -146,27 +190,30 @@ export default function HatchingJourneyPage({
                 ? dailyCheckInComplete
                 : activity.title === 'Choose a Wish'
                   ? wishComplete
-                  : false;
+                  : chatTogetherComplete;
+
+            const handleActivityClick =
+              activity.title === 'Daily Check-in'
+                ? onOpenCheckIn
+                : activity.title === 'Choose a Wish'
+                  ? onOpenChooseWish
+                  : () => onNavigate('Chat');
 
             return (
               <button
-                className="hatching-activity"
+                className={`hatching-activity ${
+                  completed ? 'completed' : ''
+                }`}
                 key={activity.title}
                 type="button"
-                onClick={
-                  activity.title === 'Daily Check-in'
-                    ? onOpenCheckIn
-                    : activity.title === 'Choose a Wish'
-                      ? onOpenChooseWish
-                      : undefined
-                }
+                onClick={handleActivityClick}
               >
                 <span className="hatching-activity-icon">
                   {activity.icon === 'calendar'
                     ? '▦'
                     : activity.icon === 'wish'
                       ? '☆'
-                      : '✧'}
+                      : '♡'}
                 </span>
 
                 <span className="hatching-activity-copy">
