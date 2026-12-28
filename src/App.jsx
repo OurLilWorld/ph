@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './App.css';
+import { auth } from './auth';
 
 import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
@@ -68,9 +69,8 @@ function App() {
     return localStorage.getItem('olw-demo-selected-egg') || '';
   });
 
-  const [showLogin, setShowLogin] = useState(() => {
-    return localStorage.getItem('olw-demo-session') !== 'active';
-  });
+  const [showLogin, setShowLogin] = useState(true);
+const [isCheckingSession, setIsCheckingSession] = useState(true);
 
   const [activePage, setActivePage] = useState('Home');
   const [showDailyCheckIn, setShowDailyCheckIn] = useState(false);
@@ -88,6 +88,41 @@ const [showChooseWish, setShowChooseWish] = useState(false);
 
   const audioRef = useRef(null);
 
+  // Check the real Neon authentication session.
+useEffect(() => {
+  let mounted = true;
+
+  const checkSession = async () => {
+    try {
+      const { data } = await auth.getSession();
+
+      if (!mounted) return;
+
+      if (data?.session) {
+        setShowLogin(false);
+      } else {
+        setShowLogin(true);
+      }
+    } catch (error) {
+      console.error('Session check failed:', error);
+
+      if (mounted) {
+        setShowLogin(true);
+      }
+    } finally {
+      if (mounted) {
+        setIsCheckingSession(false);
+      }
+    }
+  };
+
+  checkSession();
+
+  return () => {
+    mounted = false;
+  };
+}, []);
+  
   // Existing login loading flow
   const handleLoadingComplete = () => {
     setIsLoading(false);
@@ -97,17 +132,17 @@ const [showChooseWish, setShowChooseWish] = useState(false);
   const [showAvatarSelection, setShowAvatarSelection] = useState(false);
 const [pendingProfile, setPendingProfile] = useState(null);
 
-const handleLoginContinue = (data = {}) => {
+  const handleLoginContinue = (data = {}) => {
   if (data.isRegister) {
     setPendingProfile({
       displayName: data.displayName,
       email: data.email,
     });
+
     setShowAvatarSelection(true);
     return;
   }
 
-  localStorage.setItem('olw-demo-session', 'active');
   setShowLogin(false);
   setIsLoading(true);
 };
@@ -116,11 +151,11 @@ const handleAvatarContinue = (avatar) => {
   if (!avatar) return;
 
   localStorage.setItem('olw-demo-avatar', avatar);
+
   localStorage.setItem(
     'olw-demo-profile',
     JSON.stringify(pendingProfile)
   );
-  localStorage.setItem('olw-demo-session', 'active');
 
   setShowAvatarSelection(false);
   setShowLogin(false);
@@ -255,6 +290,11 @@ const closeChooseWish = () => {
     );
   }
 
+ // Wait for Neon session verification.
+if (isCheckingSession) {
+  return <LoadingScreen />;
+}
+  
   // Required avatar selection after registration
 if (showAvatarSelection) {
   return (
@@ -630,16 +670,21 @@ if (showLogin) {
         <div className="sidebar-bottom">
           <button
             className="sign-out-button"
-            onClick={() => {
-              localStorage.removeItem('olw-demo-session');
-              localStorage.removeItem('olw-active-onboarding-page');
+            onClick={async () => {
+  try {
+    await auth.signOut();
 
-              setShowLogin(true);
-              setIsLoading(false);
-              setIsPageLoading(false);
-              setMenuOpen(false);
-              setActivePage('Home');
-            }}
+    localStorage.removeItem('olw-active-onboarding-page');
+
+    setShowLogin(true);
+    setIsLoading(false);
+    setIsPageLoading(false);
+    setMenuOpen(false);
+    setActivePage('Home');
+  } catch (error) {
+    console.error('Sign out failed:', error);
+  }
+}}
           >
             <span>↪</span>
             <span>Sign Out</span>
