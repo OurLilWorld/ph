@@ -1,6 +1,28 @@
-
 import { useState, useRef, useEffect } from 'react';
 import './ChatPage.css';
+
+function getTodayKey() {
+  const date = new Date();
+
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function getMessagesForToday() {
+  try {
+    const saved = localStorage.getItem(
+      `olw-demo-chat-together-${getTodayKey()}`
+    );
+
+    const parsed = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function ChatPage({
   isHatched = false,
@@ -8,22 +30,8 @@ export default function ChatPage({
   onBack,
 }) {
   const [message, setMessage] = useState('');
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      sender: 'Caretaker 1',
-      type: 'caretaker',
-      text: 'Good morning, little world! ♡',
-      time: '9:30 AM',
-    },
-    {
-      id: 2,
-      sender: 'Caretaker 2',
-      type: 'caretaker',
-      text: 'I wonder what our little one is dreaming about.',
-      time: '9:31 AM',
-    },
-  ]);
+  const [activeCaretaker, setActiveCaretaker] = useState('one');
+  const [messages, setMessages] = useState(getMessagesForToday);
 
   const messagesEndRef = useRef(null);
 
@@ -35,41 +43,88 @@ export default function ChatPage({
 
   const selectedEggImage = eggImages[selectedEgg];
 
-    useEffect(() => {
-  const conversation = messagesEndRef.current?.parentElement;
+  const todayMessages = messages.filter(
+    (item) => !item.dateKey || item.dateKey === getTodayKey()
+  );
 
-  conversation?.scrollTo({
-    top: conversation.scrollHeight,
-    behavior: 'smooth',
-  });
-}, [messages]);
-  
+  const caretakerCounts = {
+    one: todayMessages.filter(
+      (item) => item.caretaker === 'one'
+    ).length,
+    two: todayMessages.filter(
+      (item) => item.caretaker === 'two'
+    ).length,
+  };
+
+  const completed =
+    caretakerCounts.one >= 2 &&
+    caretakerCounts.two >= 2;
+
+  const totalCount =
+    Math.min(caretakerCounts.one, 2) +
+    Math.min(caretakerCounts.two, 2);
+
+  useEffect(() => {
+    const conversation = messagesEndRef.current?.parentElement;
+
+    conversation?.scrollTo({
+      top: conversation.scrollHeight,
+      behavior: 'smooth',
+    });
+  }, [messages]);
+
+  useEffect(() => {
+    const today = getTodayKey();
+    const todayOnly = messages.filter(
+      (item) => !item.dateKey || item.dateKey === today
+    );
+
+    localStorage.setItem(
+      `olw-demo-chat-together-${today}`,
+      JSON.stringify(todayOnly)
+    );
+  }, [messages]);
+
   const sendMessage = (event) => {
     event.preventDefault();
 
     const trimmed = message.trim();
     if (!trimmed) return;
 
-    setMessages((current) => [
-      ...current,
-      {
-        id: Date.now(),
-        sender: 'You',
-        type: 'you',
-        text: trimmed,
-        time: new Date().toLocaleTimeString([], {
-          hour: 'numeric',
-          minute: '2-digit',
-        }),
-      },
-    ]);
+    const now = new Date();
+    const today = getTodayKey();
+
+    setMessages((current) => {
+      const todayOnly = current.filter(
+        (item) => !item.dateKey || item.dateKey === today
+      );
+
+      return [
+        ...todayOnly,
+        {
+          id: `${now.getTime()}-${Math.random()
+            .toString(36)
+            .slice(2, 8)}`,
+          caretaker: activeCaretaker,
+          sender:
+            activeCaretaker === 'one'
+              ? 'Caretaker 1'
+              : 'Caretaker 2',
+          text: trimmed,
+          dateKey: today,
+          time: now.toLocaleTimeString([], {
+            hour: 'numeric',
+            minute: '2-digit',
+          }),
+        },
+      ];
+    });
 
     setMessage('');
   };
 
   return (
     <main className="chat-page">
-
       <section className="chat-world-info">
         <div className="chat-info-item">
           <span>✦</span>
@@ -109,7 +164,11 @@ export default function ChatPage({
           <span>✦ A LITTLE LIFE TOGETHER ✦</span>
         </div>
 
-        <div className={`chat-pet-display ${isHatched ? 'hatched' : 'unhatched'}`}>
+        <div
+          className={`chat-pet-display ${
+            isHatched ? 'hatched' : 'unhatched'
+          }`}
+        >
           {isHatched ? (
             <div
               className="chat-pet-placeholder"
@@ -139,18 +198,75 @@ export default function ChatPage({
         </div>
       </section>
 
+      {/* CHAT TOGETHER */}
+      <section
+        className="chat-together-panel"
+        aria-label="Chat Together progress"
+      >
+        <div className="chat-caretaker-switch">
+          <button
+            type="button"
+            className={
+              activeCaretaker === 'one' ? 'active' : ''
+            }
+            aria-pressed={activeCaretaker === 'one'}
+            onClick={() => setActiveCaretaker('one')}
+          >
+            Caretaker 1
+            <span>{caretakerCounts.one}/2</span>
+          </button>
+
+          <button
+            type="button"
+            className={
+              activeCaretaker === 'two' ? 'active' : ''
+            }
+            aria-pressed={activeCaretaker === 'two'}
+            onClick={() => setActiveCaretaker('two')}
+          >
+            Caretaker 2
+            <span>{caretakerCounts.two}/2</span>
+          </button>
+        </div>
+
+        <div className="chat-together-progress">
+          <div className="chat-together-copy">
+            <strong>Chat Together</strong>
+
+            <span>
+              {completed
+                ? 'Completed for today ✓'
+                : `${totalCount}/4 messages today`}
+            </span>
+          </div>
+
+          <div className="chat-together-track">
+            <span
+              style={{
+                width: `${(totalCount / 4) * 100}%`,
+              }}
+            />
+          </div>
+
+          <small>
+            Each caretaker needs to send at least 2 messages.
+          </small>
+        </div>
+      </section>
+
+      {/* CONVERSATION */}
       <section className="chat-conversation">
         <div className="chat-date-divider">
           <span>Today</span>
         </div>
 
-        {messages.map((item) => (
+        {todayMessages.map((item) => (
           <article
             key={item.id}
-            className={`chat-message ${item.type}`}
+            className={`chat-message caretaker-${item.caretaker}`}
           >
             <div className="chat-message-avatar">
-              {item.type === 'you' ? '♡' : '☁'}
+              {item.caretaker === 'one' ? '♡' : '✿'}
             </div>
 
             <div className="chat-message-content">
@@ -169,12 +285,18 @@ export default function ChatPage({
         <div ref={messagesEndRef} />
       </section>
 
-      <form className="chat-composer" onSubmit={sendMessage}>
+      {/* MESSAGE COMPOSER */}
+      <form
+        className="chat-composer"
+        onSubmit={sendMessage}
+      >
         <button
           type="button"
           className="chat-composer-icon"
           aria-label="Add heart"
-          onClick={() => setMessage((current) => current + ' ♡')}
+          onClick={() =>
+            setMessage((current) => current + ' ♡')
+          }
         >
           ♡
         </button>
@@ -182,8 +304,12 @@ export default function ChatPage({
         <input
           type="text"
           value={message}
-          onChange={(event) => setMessage(event.target.value)}
-          placeholder="Write something sweet..."
+          onChange={(event) =>
+            setMessage(event.target.value)
+          }
+          placeholder={`Message as Caretaker ${
+            activeCaretaker === 'one' ? '1' : '2'
+          }...`}
           aria-label="Write a message"
         />
 
