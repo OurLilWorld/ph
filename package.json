@@ -10,10 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@neon/auth": "^0.10.0",
-    "@neon/neon-js": "^0.10.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+  "@neon/auth": "^0.10.0",
+  "@neon/neon-js": "^0.10.4",
+  "@neondatabase/serverless": "^1.2.2",
+  "jose": "^6.2.5",
+  "react": "^19.0.0",
+  "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.4.1",
