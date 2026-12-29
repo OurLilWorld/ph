@@ -71,7 +71,7 @@ function App() {
 
   const [showLogin, setShowLogin] = useState(true);
 const [isCheckingSession, setIsCheckingSession] = useState(true);
-
+const [caretakerAvatar, setCaretakerAvatar] = useState('');
   const [activePage, setActivePage] = useState('Home');
   const [showDailyCheckIn, setShowDailyCheckIn] = useState(false);
 const [showChooseWish, setShowChooseWish] = useState(false);
@@ -89,6 +89,7 @@ const [showChooseWish, setShowChooseWish] = useState(false);
   const audioRef = useRef(null);
 
   // Check the real Neon authentication session.
+
 useEffect(() => {
   let mounted = true;
 
@@ -99,8 +100,31 @@ useEffect(() => {
       if (!mounted) return;
 
       if (data?.session) {
-        setShowLogin(false);
+        const token = data.session.token;
+
+        const response = await fetch('/api/caretaker-profile', {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || 'Could not load caretaker profile.'
+          );
+        }
+
+        if (mounted) {
+          setCaretakerAvatar(
+            result.profile?.avatar_id || ''
+          );
+          setShowLogin(false);
+        }
       } else {
+        setCaretakerAvatar('');
         setShowLogin(true);
       }
     } catch (error) {
@@ -122,6 +146,7 @@ useEffect(() => {
     mounted = false;
   };
 }, []);
+
   
   // Existing login loading flow
   const handleLoadingComplete = () => {
@@ -149,6 +174,7 @@ const [pendingProfile, setPendingProfile] = useState(null);
 
 
 const handleAvatarContinue = async (avatar) => {
+  setCaretakerAvatar(avatar);
   if (!avatar) return;
 
   try {
@@ -762,7 +788,11 @@ if (showLogin) {
               }}
             >
               <span className="avatar-pair">
-                <span className="avatar avatar-one">♡</span>
+                <span className="avatar avatar-one">
+  {caretakerAvatar ? (
+    <img src={`/assets/avatar/${caretakerAvatar}.webp`} alt="Your avatar" />
+  ) : '♡'}
+</span>
                 <span className="avatar avatar-two">✿</span>
               </span>
 
