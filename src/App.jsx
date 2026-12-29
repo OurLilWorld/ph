@@ -147,21 +147,59 @@ const [pendingProfile, setPendingProfile] = useState(null);
   setIsLoading(true);
 };
 
-const handleAvatarContinue = (avatar) => {
+
+const handleAvatarContinue = async (avatar) => {
   if (!avatar) return;
 
-  localStorage.setItem('olw-demo-avatar', avatar);
+  try {
+    const { data, error } = await auth.getSession();
 
-  localStorage.setItem(
-    'olw-demo-profile',
-    JSON.stringify(pendingProfile)
-  );
+    if (error) throw error;
 
-  setShowAvatarSelection(false);
-  setShowLogin(false);
-  setIsLoading(true);
+    const token = data?.session?.token;
+
+    if (!token) {
+      throw new Error('Your session expired. Please log in again.');
+    }
+
+    const response = await fetch('/api/caretaker-profile', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        avatarId: avatar,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || 'Could not save your avatar.'
+      );
+    }
+
+    localStorage.setItem('olw-demo-avatar', avatar);
+
+    localStorage.setItem(
+      'olw-demo-profile',
+      JSON.stringify(pendingProfile)
+    );
+
+    setShowAvatarSelection(false);
+    setShowLogin(false);
+    setIsLoading(true);
+  } catch (error) {
+    console.error('Avatar save failed:', error);
+
+    alert(
+      error.message || 'Could not save your avatar. Please try again.'
+    );
+  }
 };
-
+  
   // Separate loading completion for page navigation
   const handlePageLoadingComplete = useCallback(() => {
     setIsPageLoading(false);
