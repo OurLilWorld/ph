@@ -3,8 +3,8 @@ import { neon } from '@neondatabase/serverless';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+  if (!['GET', 'POST'].includes(req.method)) {
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({
       error: 'Method not allowed',
     });
@@ -14,8 +14,6 @@ export default async function handler(req, res) {
   const databaseUrl = process.env.DATABASE_URL;
 
   if (!authBaseUrl || !databaseUrl) {
-    console.error('Missing server environment variables.');
-
     return res.status(500).json({
       error: 'Server configuration is incomplete.',
     });
@@ -33,7 +31,6 @@ export default async function handler(req, res) {
 
   try {
     const issuer = new URL(authBaseUrl).origin;
-
     const jwks = createRemoteJWKSet(
       new URL(`${authBaseUrl}/.well-known/jwks.json`)
     );
@@ -56,7 +53,6 @@ export default async function handler(req, res) {
   }
 
   const userId = payload.sub;
-  const avatarId = req.body?.avatarId;
 
   if (typeof userId !== 'string') {
     return res.status(401).json({
@@ -64,17 +60,34 @@ export default async function handler(req, res) {
     });
   }
 
-  if (
-    typeof avatarId !== 'string' ||
-    !/^avatar-(0[1-9]|10)$/.test(avatarId)
-  ) {
-    return res.status(400).json({
-      error: 'Invalid avatar selection.',
-    });
-  }
-
   try {
     const sql = neon(databaseUrl);
+
+    // Retrieve the authenticated caretaker's profile.
+    if (req.method === 'GET') {
+      const rows = await sql`
+        SELECT avatar_id
+        FROM public.caretaker_profiles
+        WHERE user_id = ${userId}
+        LIMIT 1
+      `;
+
+      return res.status(200).json({
+        profile: rows[0] || null,
+      });
+    }
+
+    // Save or update the caretaker's avatar.
+    const avatarId = req.body?.avatarId;
+
+    if (
+      typeof avatarId !== 'string' ||
+      !/^avatar-(0[1-9]|10)$/.test(avatarId)
+    ) {
+      return res.status(400).json({
+        error: 'Invalid avatar selection.',
+      });
+    }
 
     await sql`
       INSERT INTO public.caretaker_profiles (
@@ -92,10 +105,10 @@ export default async function handler(req, res) {
       success: true,
     });
   } catch (error) {
-    console.error('Caretaker profile save failed:', error);
+    console.error('Caretaker profile request failed:', error);
 
     return res.status(500).json({
-      error: 'Could not save caretaker profile.',
+      error: 'Could not process caretaker profile.',
     });
   }
 }
