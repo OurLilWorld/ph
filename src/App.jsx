@@ -1085,8 +1085,8 @@ navigateOnboarding('species');
     {Number(worldStatus.deletion_approvals)}/2).
   </p>
 )}
-          </section>
-       <div className="caretaker-panel-footer">
+
+<div className="caretaker-panel-footer">
   <button
     type="button"
     className="delete-world-button"
@@ -1095,6 +1095,7 @@ navigateOnboarding('species');
     Delete World
   </button>
 </div>
+          </section>
         )}
 
         {/* Notifications panel */}
