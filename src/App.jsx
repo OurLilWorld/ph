@@ -1035,8 +1035,7 @@ navigateOnboarding('species');
               </button>
             </div>
 
-            <div className="caretaker-profile">
-              {(worldStatus?.caretakers || []).map((caretaker) => (
+          {(worldStatus?.caretakers || []).map((caretaker) => (
   <div className="caretaker-profile" key={caretaker.uid}>
     <span className="avatar">
       {caretaker.avatar_id ? (
@@ -1069,6 +1068,9 @@ navigateOnboarding('species');
           <img src="/assets/icons/copy.png" alt="" />
         </button>
       </div>
+    </div>
+  </div>
+))}
     </div>
   </div>
 ))}
