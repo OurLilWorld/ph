@@ -1086,6 +1086,15 @@ navigateOnboarding('species');
   </p>
 )}
           </section>
+       <div className="caretaker-panel-footer">
+  <button
+    type="button"
+    className="delete-world-button"
+    onClick={handleDeleteWorld}
+  >
+    Delete World
+  </button>
+</div>
         )}
 
         {/* Notifications panel */}
