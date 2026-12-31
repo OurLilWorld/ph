@@ -16,7 +16,6 @@ import AvatarSelectionPage from './AvatarSelectionPage';
 import ChooseWishPage from './ChooseWishPage';
 import ProfilePage from './ProfilePage';
 
-
 const navigation = [
   { label: 'Home', icon: 'home.png' },
   { label: 'Chat', icon: 'chat.png' },
