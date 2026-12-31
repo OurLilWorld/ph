@@ -1934,3 +1934,10 @@ transform-origin: center bottom;
   height: 100%;
   object-fit: cover;
 }
+
+.deletion-status {
+  margin-top: 10px;
+  color: #a64b58;
+  font-size: 11px;
+  line-height: 1.5;
+}
