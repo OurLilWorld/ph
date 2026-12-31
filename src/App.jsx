@@ -118,12 +118,43 @@ useEffect(() => {
           );
         }
 
-        if (mounted) {
-          setCaretakerAvatar(
-            result.profile?.avatar_id || ''
-          );
-          setShowLogin(false);
-        }
+        const worldResponse = await fetch('/api/world', {
+  method: 'GET',
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
+
+const worldResult = await worldResponse.json();
+
+if (!worldResponse.ok) {
+  throw new Error(
+    worldResult.error || 'Could not load your world.'
+  );
+}
+
+if (mounted) {
+  setCaretakerAvatar(
+    result.profile?.avatar_id || ''
+  );
+
+  if (worldResult.world) {
+    setWorldName(worldResult.world.world_name || '');
+    setInviteCode(worldResult.world.invite_code || '');
+
+    // Restore the invitation screen if the second caretaker
+    // has not joined yet.
+    if (
+      worldResult.world.role === 'creator' &&
+      Number(worldResult.world.caretaker_count) < 2
+    ) {
+      setActiveOnboardingPage('invite');
+    }
+  }
+
+  setShowLogin(false);
+}
+        
       } else {
         setCaretakerAvatar('');
         setShowLogin(true);
