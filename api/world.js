@@ -86,7 +86,7 @@ export default async function handler(req, res) {
 
       const caretakers = await sql`
         SELECT
-          u.id AS uid,
+          cp.public_uid AS uid,
           u.name AS display_name,
           cp.avatar_id,
           wm.role
