@@ -14,12 +14,14 @@ import DemoExplorer from './DemoExplorer';
 import ChatPage from './ChatPage';
 import AvatarSelectionPage from './AvatarSelectionPage';
 import ChooseWishPage from './ChooseWishPage';
+import ProfilePage from './ProfilePage';
 
 const navigation = [
   { label: 'Home', icon: 'home.png' },
   { label: 'Chat', icon: 'chat.png' },
   { label: 'Play', icon: 'play.png' },
   { label: 'Memories', icon: 'memories.png' },
+  { label: 'Profile', icon: 'world.png' },
   { divider: true },
   { label: 'Growth', icon: 'growth.png' },
   { label: 'Achievements', icon: 'achievements.png' },
@@ -953,7 +955,6 @@ navigateOnboarding('species');
   }
 }}
           >
-            <span>↪</span>
             <span>Sign Out</span>
           </button>
         </div>
@@ -1037,14 +1038,22 @@ navigateOnboarding('species');
 
           {(worldStatus?.caretakers || []).map((caretaker) => (
   <div className="caretaker-profile" key={caretaker.uid}>
-    <span className="avatar">
-      {caretaker.avatar_id ? (
-        <img
-          src={`/assets/avatar/${caretaker.avatar_id}.webp`}
-          alt={caretaker.display_name}
-        />
-      ) : '♡'}
-    </span>
+    <button
+  type="button"
+  className="avatar profile-avatar-link"
+  aria-label={`Open ${caretaker.display_name}'s profile`}
+  onClick={() => {
+    setCaretakersOpen(false);
+    navigateMainPage('Profile');
+  }}
+>
+  {caretaker.avatar_id ? (
+    <img
+      src={`/assets/avatar/${caretaker.avatar_id}.webp`}
+      alt={caretaker.display_name}
+    />
+  ) : '♡'}
+</button>
 
     <div className="caretaker-profile-details">
       <strong>{caretaker.display_name}</strong>
@@ -1107,7 +1116,16 @@ navigateOnboarding('species');
               : ''
           }`}
         >
-          {activePage === 'Chat' ? (
+          {activePage === 'Profile' ? (
+  <ProfilePage
+    caretaker={(worldStatus?.caretakers || []).find(
+      (item) => item.role === worldStatus?.role
+    )}
+    species={selectedSpecies}
+    egg={selectedEgg}
+    growthStage={hatched ? 'Baby' : 'Newborn (Egg)'}
+  />
+) : activePage === 'Chat' ? (
   <ChatPage
     isHatched={hatched}
     selectedEgg={selectedEgg}
