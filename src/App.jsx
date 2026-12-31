@@ -55,7 +55,7 @@ function App() {
 
   const [showWorldSetup, setShowWorldSetup] = useState(false);
   const [worldChoice, setWorldChoice] = useState('');
-
+  const [selectedProfileCaretaker, setSelectedProfileCaretaker] = useState(null);
   const [activeOnboardingPage, setActiveOnboardingPage] = useState(() => {
     return localStorage.getItem('olw-active-onboarding-page') || '';
   });
@@ -844,13 +844,6 @@ navigateOnboarding('species');
 
                 <span className="world-choice-arrow">➜</span>
               </button>
-
-              <DemoExplorer
-                onExplore={() => {
-                  setShowWorldSetup(false);
-                  navigateOnboarding('');
-                  navigateMainPage('Home');
-                  setWorldChoice('');
                 }}
               />
             </div>
@@ -1043,9 +1036,10 @@ navigateOnboarding('species');
   className="avatar profile-avatar-link"
   aria-label={`Open ${caretaker.display_name}'s profile`}
   onClick={() => {
-    setCaretakersOpen(false);
-    navigateMainPage('Profile');
-  }}
+  setSelectedProfileCaretaker(caretaker);
+  setCaretakersOpen(false);
+  navigateMainPage('Profile');
+}}
 >
   {caretaker.avatar_id ? (
     <img
@@ -1118,13 +1112,16 @@ navigateOnboarding('species');
         >
           {activePage === 'Profile' ? (
   <ProfilePage
-    caretaker={(worldStatus?.caretakers || []).find(
+  caretaker={
+    selectedProfileCaretaker ||
+    (worldStatus?.caretakers || []).find(
       (item) => item.role === worldStatus?.role
-    )}
-    species={selectedSpecies}
-    egg={selectedEgg}
-    growthStage={hatched ? 'Baby' : 'Newborn (Egg)'}
-  />
+    )
+  }
+  species={worldStatus?.species_name || selectedSpecies}
+  egg={worldStatus?.egg_name || selectedEgg}
+  growthStage={hatched ? 'Baby' : 'Newborn (Egg)'}
+/>
 ) : activePage === 'Chat' ? (
   <ChatPage
     isHatched={hatched}
