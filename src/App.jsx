@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import './App.css';
 import { auth } from './auth';
-
 import LoginPage from './LoginPage';
 import LoadingScreen from './LoadingScreen';
 import CreateWorldPage from './CreateWorldPage';
