@@ -56,13 +56,16 @@ export default async function handler(req, res) {
   try {
     const sql = neon(databaseUrl);
 
-    // Check the authenticated user's world membership.
     if (req.method === 'GET') {
       const rows = await sql`
         SELECT
           w.id AS world_id,
           w.name AS world_name,
           w.invite_code,
+          w.species_name,
+          w.egg_name,
+          w.selection_completed_by,
+          w.selection_completed_at,
           wm.role,
           (
             SELECT COUNT(*)
@@ -75,14 +78,37 @@ export default async function handler(req, res) {
         LIMIT 1
       `;
 
+      if (!rows.length) {
+        return res.status(200).json({ world: null });
+      }
+
+      const world = rows[0];
+
+      const caretakers = await sql`
+        SELECT
+          u.id AS uid,
+          u.name AS display_name,
+          cp.avatar_id,
+          wm.role
+        FROM public.world_members wm
+        JOIN neon_auth."user" u
+          ON u.id = wm.user_id
+        LEFT JOIN public.caretaker_profiles cp
+          ON cp.user_id = wm.user_id
+        WHERE wm.world_id = ${world.world_id}
+        ORDER BY wm.joined_at ASC
+      `;
+
       return res.status(200).json({
-        world: rows[0] || null,
+        world: {
+          ...world,
+          caretakers,
+        },
       });
     }
 
     const { action } = req.body || {};
 
-    // Create a world and register its creator.
     if (action === 'create') {
       const name = String(req.body?.name || '').trim();
 
@@ -130,7 +156,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // Join an existing world.
     if (action === 'join') {
       const inviteCode = String(
         req.body?.inviteCode || ''
@@ -203,8 +228,87 @@ export default async function handler(req, res) {
         world: {
           world_id: world[0].id,
           world_name: world[0].name,
+          invite_code: inviteCode,
           role: 'caretaker',
+          caretaker_count: 2,
         },
+      });
+    }
+
+    if (action === 'save_selection') {
+      const species = String(
+        req.body?.species || ''
+      ).trim();
+
+      const egg = String(
+        req.body?.egg || ''
+      ).trim();
+
+      const allowedSpecies = [
+        'Bunbuns',
+        'Meowlets',
+        'Draclings',
+        'Bearbles',
+        'Foxies',
+        'Fluffkins',
+        'Waddles',
+        'Fawnies',
+        'Humans',
+      ];
+
+      const allowedEggs = [
+        'Sweetheart',
+        'Dreamy',
+        'Royal Blossom',
+      ];
+
+      if (
+        !allowedSpecies.includes(species) ||
+        !allowedEggs.includes(egg)
+      ) {
+        return res.status(400).json({
+          error: 'Invalid species or egg selection.',
+        });
+      }
+
+      const membership = await sql`
+        SELECT world_id
+        FROM public.world_members
+        WHERE user_id = ${userId}
+        LIMIT 1
+      `;
+
+      if (!membership.length) {
+        return res.status(403).json({
+          error: 'You do not belong to a world.',
+        });
+      }
+
+      const saved = await sql`
+        UPDATE public.worlds
+        SET
+          species_name = ${species},
+          egg_name = ${egg},
+          selection_completed_by = ${userId},
+          selection_completed_at = NOW()
+        WHERE id = ${membership[0].world_id}
+          AND selection_completed_at IS NULL
+        RETURNING
+          species_name,
+          egg_name,
+          selection_completed_by,
+          selection_completed_at
+      `;
+
+      if (!saved.length) {
+        return res.status(409).json({
+          error: 'The species and egg have already been selected.',
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        selection: saved[0],
       });
     }
 
