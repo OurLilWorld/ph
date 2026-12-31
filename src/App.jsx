@@ -138,7 +138,19 @@ if (mounted) {
     result.profile?.avatar_id || ''
   );
 
-   setWorldStatus(worldResult.world || null);
+setWorldStatus(worldResult.world || null);
+
+if (worldResult.world) {
+  const sharedSpecies = worldResult.world.species_name || '';
+  const sharedEgg = worldResult.world.egg_name || '';
+
+  setSelectedSpecies(sharedSpecies);
+  setSelectedEgg(sharedEgg);
+
+  if (worldResult.world.selection_completed_at) {
+    setActiveOnboardingPage('hatching');
+  }
+}
 
 if (worldResult.world) {
   setWorldName(worldResult.world.world_name || '');
@@ -531,15 +543,9 @@ if (activeOnboardingPage === 'species') {
     <>
       <SpeciesSelectionPage
         onContinue={(species) => {
-          setSelectedSpecies(species);
-
-          localStorage.setItem(
-            'olw-demo-selected-species',
-            species
-          );
-
-          navigateOnboarding('egg');
-        }}
+  setSelectedSpecies(species);
+  navigateOnboarding('egg');
+}}
       />
       {pageLoader}
     </>
@@ -551,16 +557,70 @@ if (activeOnboardingPage === 'species') {
     return (
       <>
         <EggSelectionPage
-          onContinue={(egg) => {
-            setSelectedEgg(egg);
+          onContinue={async (egg) => {
+  try {
+    const { data, error } = await auth.getSession();
 
-            localStorage.setItem(
-              'olw-demo-selected-egg',
-              egg
-            );
+    if (error) throw error;
 
-            navigateOnboarding('hatching');
-          }}
+    const token = data?.session?.token;
+
+    if (!token) {
+      throw new Error('Your session expired. Please log in again.');
+    }
+
+    const response = await fetch('/api/world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action: 'save_selection',
+        species: selectedSpecies,
+        egg,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      if (response.status === 409) {
+        const refresh = await fetch('/api/world', {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const refreshed = await refresh.json();
+
+        if (refresh.ok && refreshed.world?.selection_completed_at) {
+          setWorldStatus(refreshed.world);
+          setSelectedSpecies(refreshed.world.species_name || '');
+          setSelectedEgg(refreshed.world.egg_name || '');
+          navigateOnboarding('hatching');
+          return;
+        }
+      }
+
+      throw new Error(result.error || 'Could not save your selection.');
+    }
+
+    setSelectedEgg(egg);
+
+    setWorldStatus((previous) => ({
+      ...previous,
+      species_name: result.selection.species_name,
+      egg_name: result.selection.egg_name,
+      selection_completed_by: result.selection.selection_completed_by,
+      selection_completed_at: result.selection.selection_completed_at,
+    }));
+
+    navigateOnboarding('hatching');
+  } catch (error) {
+    alert(error.message || 'Could not finalize your selection.');
+  }
+}}
         />
         {pageLoader}
       </>
@@ -931,13 +991,17 @@ navigateOnboarding('species');
               }}
             >
               <span className="avatar-pair">
-                <span className="avatar avatar-one">
-  {caretakerAvatar ? (
-    <img src={`/assets/avatar/${caretakerAvatar}.webp`} alt="Your avatar" />
-  ) : '♡'}
+  {(worldStatus?.caretakers || []).map((caretaker) => (
+    <span className="avatar" key={caretaker.uid}>
+      {caretaker.avatar_id ? (
+        <img
+          src={`/assets/avatar/${caretaker.avatar_id}.webp`}
+          alt={caretaker.display_name}
+        />
+      ) : '♡'}
+    </span>
+  ))}
 </span>
-                <span className="avatar avatar-two">✿</span>
-              </span>
 
               <span className="caretaker-label">Caretakers</span>
               <span className="small-chevron">⌄</span>
@@ -972,15 +1036,42 @@ navigateOnboarding('species');
             </div>
 
             <div className="caretaker-profile">
-              <span className="avatar avatar-one">♡</span>
-              <div>
-                <strong>Caretaker One</strong>
-                <small>World creator</small>
-              </div>
-            </div>
+              {(worldStatus?.caretakers || []).map((caretaker) => (
+  <div className="caretaker-profile" key={caretaker.uid}>
+    <span className="avatar">
+      {caretaker.avatar_id ? (
+        <img
+          src={`/assets/avatar/${caretaker.avatar_id}.webp`}
+          alt={caretaker.display_name}
+        />
+      ) : '♡'}
+    </span>
 
-            <div className="caretaker-profile">
-              <span className="avatar avatar-two">✿</span>
+    <div className="caretaker-profile-details">
+      <strong>{caretaker.display_name}</strong>
+
+      <div className="caretaker-uid">
+        <small>{caretaker.uid}</small>
+
+        <button
+          type="button"
+          className="copy-uid-button"
+          aria-label={`Copy ${caretaker.display_name}'s UID`}
+          title="Copy UID"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(caretaker.uid);
+            } catch {
+              alert('Could not copy UID. Please copy it manually.');
+            }
+          }}
+        >
+          <img src="/assets/icons/copy.png" alt="" />
+        </button>
+      </div>
+    </div>
+  </div>
+))}
               <div>
                 <strong>Caretaker Two</strong>
                 <small>World caretaker</small>
