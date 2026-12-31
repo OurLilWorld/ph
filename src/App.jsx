@@ -60,7 +60,8 @@ function App() {
   });
 
   const [worldName, setWorldName] = useState('');
-
+const [inviteCode, setInviteCode] = useState('');
+  
   const [selectedSpecies, setSelectedSpecies] = useState(() => {
     return localStorage.getItem('olw-demo-selected-species') || '';
   });
@@ -380,16 +381,49 @@ if (showLogin) {
             setShowWorldSetup(true);
             navigateOnboarding('');
           }}
-          onCreate={(name) => {
-            setWorldName(name);
-            setSelectedSpecies('');
-            setSelectedEgg('');
+          onCreate={async (name) => {
+  try {
+    const { data, error } = await auth.getSession();
 
-            localStorage.removeItem('olw-demo-selected-species');
-            localStorage.removeItem('olw-demo-selected-egg');
+    if (error) throw error;
 
-            navigateOnboarding('invite');
-          }}
+    const token = data?.session?.token;
+
+    if (!token) {
+      throw new Error('Your session expired. Please log in again.');
+    }
+
+    const response = await fetch('/api/world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action: 'create',
+        name,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Could not create your world.');
+    }
+
+    setWorldName(result.world.world_name);
+    setInviteCode(result.world.invite_code);
+    setSelectedSpecies('');
+    setSelectedEgg('');
+
+    localStorage.removeItem('olw-demo-selected-species');
+    localStorage.removeItem('olw-demo-selected-egg');
+
+    navigateOnboarding('invite');
+  } catch (error) {
+    alert(error.message || 'Could not create your world.');
+  }
+}}
         />
         {pageLoader}
       </>
@@ -406,6 +440,7 @@ if (showLogin) {
             localStorage.getItem('olw-draft-world-name') ||
             ''
           }
+          inviteCode={inviteCode}
           onBack={() => navigateOnboarding('create')}
           onContinue={() => navigateOnboarding('species')}
         />
@@ -465,18 +500,42 @@ if (showLogin) {
             setShowWorldSetup(true);
             navigateOnboarding('');
           }}
-          onJoin={(code) => {
-            localStorage.setItem(
-              'olw-demo-joined-invitation-code',
-              code
-            );
+          onJoin={async (code) => {
+  try {
+    const { data, error } = await auth.getSession();
 
-            setWorldName(
-              localStorage.getItem('olw-draft-world-name') || ''
-            );
+    if (error) throw error;
 
-            navigateOnboarding('species');
-          }}
+    const token = data?.session?.token;
+
+    if (!token) {
+      throw new Error('Your session expired. Please log in again.');
+    }
+
+    const response = await fetch('/api/world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        action: 'join',
+        inviteCode: code,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Could not join this world.');
+    }
+
+    setWorldName(result.world.world_name);
+    navigateOnboarding('species');
+  } catch (error) {
+    alert(error.message || 'Could not join this world.');
+  }
+}}
         />
         {pageLoader}
       </>
