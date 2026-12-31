@@ -496,21 +496,7 @@ setWorldStatus({
     );
   }
 
-  // Species Selection
-  if (activeOnboardingPage === 'species') {
-    return (
-      <>
-        <SpeciesSelectionPage
-          onContinue={(species) => {
-            setSelectedSpecies(species);
-
-            localStorage.setItem(
-              'olw-demo-selected-species',
-              species
-            );
-
-            navigateOnboarding('egg');
-          }}
+  
           // Prevent selection until both caretakers have joined.
 const hasTwoCaretakers =
   Number(worldStatus?.caretaker_count) >= 2;
@@ -538,14 +524,30 @@ if (
   }
 
   return <LoadingScreen />;
-        }
-        />
-        {pageLoader}
-      </>
-    );
-  }
+}
 
-  // Egg Selection
+// Species Selection
+if (activeOnboardingPage === 'species') {
+  return (
+    <>
+      <SpeciesSelectionPage
+        onContinue={(species) => {
+          setSelectedSpecies(species);
+
+          localStorage.setItem(
+            'olw-demo-selected-species',
+            species
+          );
+
+          navigateOnboarding('egg');
+        }}
+      />
+      {pageLoader}
+    </>
+  );
+}
+
+  //Egg Selection
   if (activeOnboardingPage === 'egg') {
     return (
       <>
