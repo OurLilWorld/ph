@@ -1075,9 +1075,16 @@ navigateOnboarding('species');
   </div>
           ))}
 
-            <p className="panel-note">
-              Your world is shared between both caretakers.
-            </p>
+{Number(worldStatus?.deletion_approvals || 0) > 0 && (
+  <p className="deletion-status">
+    {worldStatus.deletion_requested_by_me
+      ? 'You approved deletion.'
+      : 'The other caretaker requested deletion.'}
+    {' '}
+    Waiting for both approvals (
+    {Number(worldStatus.deletion_approvals)}/2).
+  </p>
+)}
           </section>
         )}
 
