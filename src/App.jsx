@@ -273,6 +273,49 @@ const handleAvatarContinue = async (avatar) => {
     );
   }
 };
+
+  const handleDeleteWorld = async () => {
+  const confirmed = window.confirm(
+    'Request to delete this world? Both caretakers must approve. Your accounts will remain.'
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { data, error } = await auth.getSession();
+    if (error) throw error;
+
+    const token = data?.session?.token;
+    if (!token) throw new Error('Your session expired. Please log in again.');
+
+    const response = await fetch('/api/world', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ action: 'request_delete' }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Could not process deletion.');
+    }
+
+    if (result.deleted) {
+      alert('Your world has been deleted. Your accounts remain active.');
+      window.location.reload();
+      return;
+    }
+
+    alert(
+      `Your approval has been recorded (${result.approvals}/2). Waiting for the other caretaker.`
+    );
+  } catch (error) {
+    alert(error.message || 'Could not process the deletion request.');
+  }
+};
   
   // Separate loading completion for page navigation
   const handlePageLoadingComplete = useCallback(() => {
