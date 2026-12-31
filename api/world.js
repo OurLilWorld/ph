@@ -67,11 +67,22 @@ export default async function handler(req, res) {
           w.selection_completed_by,
           w.selection_completed_at,
           wm.role,
-          (
+                    (
             SELECT COUNT(*)
             FROM public.world_members members
             WHERE members.world_id = w.id
-          ) AS caretaker_count
+          ) AS caretaker_count,
+          (
+            SELECT COUNT(*)
+            FROM public.world_deletion_approvals approvals
+            WHERE approvals.world_id = w.id
+          ) AS deletion_approvals,
+          EXISTS (
+            SELECT 1
+            FROM public.world_deletion_approvals approvals
+            WHERE approvals.world_id = w.id
+              AND approvals.user_id = ${userId}
+          ) AS deletion_requested_by_me
         FROM public.world_members wm
         JOIN public.worlds w ON w.id = wm.world_id
         WHERE wm.user_id = ${userId}
@@ -235,6 +246,67 @@ export default async function handler(req, res) {
       });
     }
 
+        if (action === 'request_delete') {
+      const result = await sql`
+        WITH current_world AS MATERIALIZED (
+          SELECT w.id
+          FROM public.worlds w
+          JOIN public.world_members wm
+            ON wm.world_id = w.id
+          WHERE wm.user_id = ${userId}
+          FOR UPDATE OF w
+        ),
+        existing_approvals AS (
+          SELECT COUNT(*) AS total
+          FROM public.world_deletion_approvals
+          WHERE world_id = (
+            SELECT id FROM current_world
+          )
+        ),
+        new_approval AS (
+          INSERT INTO public.world_deletion_approvals (
+            world_id,
+            user_id
+          )
+          SELECT id, ${userId}
+          FROM current_world
+          ON CONFLICT (world_id, user_id) DO NOTHING
+          RETURNING world_id
+        ),
+        approval_total AS (
+          SELECT
+            (
+              SELECT total FROM existing_approvals
+            ) +
+            (
+              SELECT COUNT(*) FROM new_approval
+            ) AS total
+        ),
+        deleted_world AS (
+          DELETE FROM public.worlds
+          WHERE id = (SELECT id FROM current_world)
+            AND (SELECT total FROM approval_total) >= 2
+          RETURNING id
+        )
+        SELECT
+          (SELECT total FROM approval_total) AS approvals,
+          EXISTS (SELECT 1 FROM deleted_world) AS deleted,
+          EXISTS (SELECT 1 FROM current_world) AS world_found
+      `;
+
+      if (!result.length || !result[0].world_found) {
+        return res.status(404).json({
+          error: 'World not found.',
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        approvals: Number(result[0].approvals),
+        deleted: result[0].deleted,
+      });
+        }
+    
     if (action === 'save_selection') {
       const species = String(
         req.body?.species || ''
