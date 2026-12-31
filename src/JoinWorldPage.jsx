@@ -4,9 +4,9 @@ import './CreateWorldPage.css';
 export default function JoinWorldPage({ onBack, onJoin }) {
   const [invitationCode, setInvitationCode] = useState('');
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleJoinWorld = (event) => {
+  const handleJoinWorld = async (event) => {
     event.preventDefault();
 
     const enteredCode = invitationCode.trim().toUpperCase();
@@ -16,19 +16,15 @@ export default function JoinWorldPage({ onBack, onJoin }) {
       return;
     }
 
-    const savedCode = localStorage.getItem('olw-demo-invitation-code');
-
-    if (!savedCode || enteredCode !== savedCode.toUpperCase()) {
-      setError('This invitation code is invalid. Please check and try again.');
-      setSuccess(false);
-      return;
-    }
-
+    setLoading(true);
     setError('');
-    setSuccess(true);
 
-    if (onJoin) {
-      onJoin(enteredCode);
+    try {
+      await onJoin(enteredCode);
+    } catch (err) {
+      setError(err.message || 'Could not join this world.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -59,7 +55,6 @@ export default function JoinWorldPage({ onBack, onJoin }) {
               onChange={(event) => {
                 setInvitationCode(event.target.value);
                 setError('');
-                setSuccess(false);
               }}
               placeholder="Enter your invitation code"
               maxLength={40}
@@ -74,19 +69,12 @@ export default function JoinWorldPage({ onBack, onJoin }) {
             </p>
           )}
 
-          {success && (
-            <p className="create-world-description" role="status">
-              Invitation code recognized on this device.
-              Account linking will be available once the backend is connected.
-            </p>
-          )}
-
           <button
             type="submit"
             className="create-world-submit"
-            disabled={!invitationCode.trim()}
+            disabled={!invitationCode.trim() || loading}
           >
-            Continue
+            {loading ? 'Joining...' : 'Join World'}
             <span>✦</span>
           </button>
 
