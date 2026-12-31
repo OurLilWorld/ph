@@ -59,8 +59,9 @@ function App() {
     return localStorage.getItem('olw-active-onboarding-page') || '';
   });
 
-  const [worldName, setWorldName] = useState('');
+const [worldName, setWorldName] = useState('');
 const [inviteCode, setInviteCode] = useState('');
+const [worldStatus, setWorldStatus] = useState(null);
   
   const [selectedSpecies, setSelectedSpecies] = useState(() => {
     return localStorage.getItem('olw-demo-selected-species') || '';
@@ -138,10 +139,12 @@ if (mounted) {
     result.profile?.avatar_id || ''
   );
 
-  if (worldResult.world) {
-    setWorldName(worldResult.world.world_name || '');
-    setInviteCode(worldResult.world.invite_code || '');
+   setWorldStatus(worldResult.world || null);
 
+if (worldResult.world) {
+  setWorldName(worldResult.world.world_name || '');
+  setInviteCode(worldResult.world.invite_code || '');
+  
     // Restore the invitation screen if the second caretaker
     // has not joined yet.
     if (
@@ -443,7 +446,13 @@ if (showLogin) {
     }
 
     setWorldName(result.world.world_name);
-    setInviteCode(result.world.invite_code);
+setInviteCode(result.world.invite_code);
+
+setWorldStatus({
+  ...result.world,
+  role: 'creator',
+  caretaker_count: 1,
+});
     setSelectedSpecies('');
     setSelectedEgg('');
 
@@ -473,8 +482,15 @@ if (showLogin) {
           }
           inviteCode={inviteCode}
           onBack={() => navigateOnboarding('create')}
-          onContinue={() => navigateOnboarding('species')}
-        />
+          onContinue={() => {
+  setWorldStatus((previous) => ({
+    ...previous,
+    caretaker_count: 2,
+  }));
+
+  navigateOnboarding('species');
+}}
+          />
         {pageLoader}
       </>
     );
@@ -495,6 +511,34 @@ if (showLogin) {
 
             navigateOnboarding('egg');
           }}
+          // Prevent selection until both caretakers have joined.
+const hasTwoCaretakers =
+  Number(worldStatus?.caretaker_count) >= 2;
+
+if (
+  (activeOnboardingPage === 'species' ||
+    activeOnboardingPage === 'egg') &&
+  !hasTwoCaretakers
+) {
+  if (worldStatus?.role === 'creator') {
+    return (
+      <InvitationCodePage
+        worldName={worldName}
+        inviteCode={inviteCode}
+        onBack={() => navigateOnboarding('create')}
+        onContinue={() => {
+          setWorldStatus((previous) => ({
+            ...previous,
+            caretaker_count: 2,
+          }));
+          navigateOnboarding('species');
+        }}
+      />
+    );
+  }
+
+  return <LoadingScreen />;
+        }
         />
         {pageLoader}
       </>
@@ -562,7 +606,15 @@ if (showLogin) {
     }
 
     setWorldName(result.world.world_name);
-    navigateOnboarding('species');
+setInviteCode(result.world.invite_code || '');
+
+setWorldStatus({
+  ...result.world,
+  role: 'caretaker',
+  caretaker_count: 2,
+});
+
+navigateOnboarding('species');
   } catch (error) {
     alert(error.message || 'Could not join this world.');
   }
