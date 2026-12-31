@@ -1070,6 +1070,7 @@ navigateOnboarding('species');
       </div>
     </div>
   </div>
+          ))}
 
             <p className="panel-note">
               Your world is shared between both caretakers.
